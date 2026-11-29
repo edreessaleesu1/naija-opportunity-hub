@@ -1,5 +1,5 @@
 
-/* Naija Opportunity Hub: Compact English/French switch + WhatsApp.
+/* Naija Opportunity Hub: International EN/FR language selector + WhatsApp.
    Loaded with <script defer src="/noh-extras.js"></script> on public pages.
    Opportunity titles and descriptions remain as published.
 */
@@ -460,41 +460,61 @@
       "display:inline-flex;" +
       "align-items:center;" +
       "flex:0 0 auto;" +
+      "gap:5px;" +
       "margin:0 4px;" +
-      "position:relative" +
+      "position:relative;" +
+      "white-space:nowrap;" +
+      "z-index:20" +
+    "}" +
+
+    ".noh-lang .noh-globe{" +
+      "width:17px;" +
+      "height:17px;" +
+      "display:block;" +
+      "color:inherit;" +
+      "flex:0 0 auto" +
     "}" +
 
     ".noh-lang select{" +
       "appearance:none;" +
       "-webkit-appearance:none;" +
       "font-family:inherit;" +
-      "font-size:11px;" +
-      "font-weight:600;" +
+      "font-size:12px;" +
+      "font-weight:700;" +
       "line-height:1;" +
-      "color:#075b3b;" +
+      "color:inherit;" +
       "background:transparent;" +
-      "border:1px solid rgba(7,91,59,.28);" +
-      "border-radius:999px;" +
-      "padding:5px 20px 5px 9px;" +
+      "border:0;" +
+      "border-radius:4px;" +
+      "padding:5px 16px 5px 1px;" +
       "min-height:28px;" +
+      "min-width:38px;" +
       "cursor:pointer;" +
-      "letter-spacing:.02em" +
+      "letter-spacing:.04em" +
     "}" +
 
     ".noh-lang:after{" +
-      "content:'▾';" +
+      "content:'';" +
       "position:absolute;" +
-      "right:8px;" +
+      "right:3px;" +
       "top:50%;" +
-      "transform:translateY(-50%);" +
-      "font-size:9px;" +
-      "color:#075b3b;" +
+      "width:6px;" +
+      "height:6px;" +
+      "border-right:1.5px solid currentColor;" +
+      "border-bottom:1.5px solid currentColor;" +
+      "transform:translateY(-70%) rotate(45deg);" +
       "pointer-events:none" +
     "}" +
 
     ".noh-lang select:focus-visible{" +
       "outline:2px solid #c49a43;" +
-      "outline-offset:2px" +
+      "outline-offset:3px" +
+    "}" +
+
+    ".noh-lang select option{" +
+      "color:#202b29;" +
+      "background:#ffffff;" +
+      "font-weight:500" +
     "}" +
 
     ".noh-wa{" +
@@ -575,7 +595,7 @@
     st.textContent = CSS;
     document.head.appendChild(st);
 
-    /* Compact language selector */
+    /* International-style compact EN/FR language selector */
     var box = document.createElement("div");
 
     box.className = "noh-lang";
@@ -584,28 +604,34 @@
     box.setAttribute("data-no-translate", "");
 
     box.innerHTML =
+      '<svg class="noh-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+        '<path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
+      '</svg>' +
       '<select aria-label="Choose language">' +
-        '<option value="en" lang="en">English</option>' +
-        '<option value="fr" lang="fr">Français</option>' +
+        '<option value="en" lang="en">EN</option>' +
+        '<option value="fr" lang="fr">FR</option>' +
       '</select>';
 
     box.querySelector("select").addEventListener("change", function (e) {
       setLang(e.target.value);
     });
 
-    var host =
-      document.querySelector("#navLinks .nav-auth") ||
+    /* Place selector in the top navigation, preferably beside account actions. */
+    var authHost = document.querySelector("#navLinks .nav-auth");
+    var navHost =
+      document.querySelector("#navLinks") ||
       document.querySelector("header nav") ||
       document.querySelector("header .wrap") ||
       document.querySelector("header");
 
-    if (host === document.querySelector("#navLinks .nav-auth")) {
-      host.insertBefore(box, host.firstChild);
-    } else if (host) {
-      host.appendChild(box);
+    if (authHost) {
+      authHost.insertBefore(box, authHost.firstChild);
+    } else if (navHost) {
+      navHost.appendChild(box);
     } else {
       box.style.cssText =
-        "position:fixed;top:8px;right:8px;z-index:900";
+        "position:fixed;top:12px;right:12px;z-index:900";
       document.body.appendChild(box);
     }
 
