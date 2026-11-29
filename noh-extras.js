@@ -1,7 +1,7 @@
 
 /* Naija Opportunity Hub: International EN/FR language selector + WhatsApp.
-   Loaded with <script defer src="/noh-extras.js"></script> on public pages.
-   Opportunity titles and descriptions remain as published.
+   Compact navigation controls for language and signed-in account.
+   Existing account dropdown actions and WhatsApp features are preserved.
 */
 (function () {
   "use strict";
@@ -457,49 +457,28 @@
 
   var CSS =
     ".noh-lang{" +
-      "display:inline-flex;" +
-      "align-items:center;" +
-      "flex:0 0 auto;" +
-      "gap:5px;" +
-      "margin:0 4px;" +
-      "position:relative;" +
-      "white-space:nowrap;" +
-      "z-index:20" +
+      "display:inline-flex;align-items:center;flex:0 0 auto;" +
+      "gap:5px;margin:0 4px;position:relative;" +
+      "white-space:nowrap;z-index:20;color:inherit" +
     "}" +
 
     ".noh-lang .noh-globe{" +
-      "width:17px;" +
-      "height:17px;" +
-      "display:block;" +
-      "color:inherit;" +
-      "flex:0 0 auto" +
+      "width:17px;height:17px;display:block;" +
+      "color:inherit;flex:0 0 auto" +
     "}" +
 
     ".noh-lang select{" +
-      "appearance:none;" +
-      "-webkit-appearance:none;" +
-      "font-family:inherit;" +
-      "font-size:12px;" +
-      "font-weight:700;" +
-      "line-height:1;" +
-      "color:inherit;" +
-      "background:transparent;" +
-      "border:0;" +
-      "border-radius:4px;" +
-      "padding:5px 16px 5px 1px;" +
-      "min-height:28px;" +
-      "min-width:38px;" +
-      "cursor:pointer;" +
+      "appearance:none;-webkit-appearance:none;" +
+      "font-family:inherit;font-size:12px;font-weight:700;" +
+      "line-height:1;color:inherit;background:transparent;" +
+      "border:0;border-radius:4px;padding:5px 16px 5px 1px;" +
+      "min-height:28px;min-width:38px;cursor:pointer;" +
       "letter-spacing:.04em" +
     "}" +
 
     ".noh-lang:after{" +
-      "content:'';" +
-      "position:absolute;" +
-      "right:3px;" +
-      "top:50%;" +
-      "width:6px;" +
-      "height:6px;" +
+      "content:'';position:absolute;right:3px;top:50%;" +
+      "width:6px;height:6px;" +
       "border-right:1.5px solid currentColor;" +
       "border-bottom:1.5px solid currentColor;" +
       "transform:translateY(-70%) rotate(45deg);" +
@@ -507,75 +486,96 @@
     "}" +
 
     ".noh-lang select:focus-visible{" +
-      "outline:2px solid #c49a43;" +
-      "outline-offset:3px" +
+      "outline:2px solid #c49a43;outline-offset:3px" +
     "}" +
 
     ".noh-lang select option{" +
-      "color:#202b29;" +
-      "background:#ffffff;" +
-      "font-weight:500" +
+      "color:#202b29;background:#ffffff;font-weight:500" +
     "}" +
 
+    /* Compact account control matching the language selector */
+    ".nav-auth{" +
+      "display:flex;align-items:center;gap:10px;flex:0 0 auto" +
+    "}" +
+
+    "#accountMenu .account-menu-trigger{" +
+      "display:inline-flex;align-items:center;justify-content:center;" +
+      "gap:6px;min-height:30px;padding:4px 7px;" +
+      "border:0;border-radius:6px;background:transparent;" +
+      "color:inherit;font-family:inherit;font-size:12px;" +
+      "font-weight:700;line-height:1;box-shadow:none;cursor:pointer" +
+    "}" +
+
+    "#accountMenu .account-menu-trigger:hover{" +
+      "background:rgba(8,107,69,.07)" +
+    "}" +
+
+    "#accountMenu .account-menu-trigger:focus-visible{" +
+      "outline:2px solid #c49a43;outline-offset:3px" +
+    "}" +
+
+    "#accountMenu .account-avatar{" +
+      "display:inline-flex;align-items:center;justify-content:center;" +
+      "width:17px;height:17px;padding:0;border:0;border-radius:0;" +
+      "background:transparent;font-size:0;line-height:1;flex:0 0 auto" +
+    "}" +
+
+    "#accountMenu .account-avatar svg{" +
+      "display:block;width:17px;height:17px;fill:none;" +
+      "stroke:currentColor;stroke-width:1.7;" +
+      "stroke-linecap:round;stroke-linejoin:round" +
+    "}" +
+
+    "#accountMenu .account-chevron{" +
+      "font-size:13px;font-weight:500;line-height:1;margin-left:0" +
+    "}" +
+
+    "#accountMenu[hidden],#accountDropdown[hidden]{" +
+      "display:none!important" +
+    "}" +
+
+    "@media(max-width:720px){" +
+      ".nav-auth{gap:8px}" +
+      "#accountMenu .account-menu-trigger{" +
+        "min-height:32px;padding:4px 6px" +
+      "}" +
+    "}" +
+
+    /* Existing WhatsApp floating button */
     ".noh-wa{" +
-      "position:fixed;" +
-      "left:14px;" +
-      "bottom:14px;" +
-      "z-index:900;" +
-      "display:inline-flex;" +
-      "align-items:center;" +
-      "gap:8px;" +
-      "background:#25d366;" +
-      "color:#053b1e;" +
-      "font-weight:700;" +
-      "font-size:14px;" +
-      "line-height:1;" +
-      "font-family:inherit;" +
-      "text-decoration:none;" +
-      "padding:0 16px 0 12px;" +
-      "min-height:46px;" +
-      "border-radius:999px;" +
+      "position:fixed;left:14px;bottom:14px;z-index:900;" +
+      "display:inline-flex;align-items:center;gap:8px;" +
+      "background:#25d366;color:#053b1e;font-weight:700;" +
+      "font-size:14px;line-height:1;font-family:inherit;" +
+      "text-decoration:none;padding:0 16px 0 12px;" +
+      "min-height:46px;border-radius:999px;" +
       "box-shadow:0 6px 18px rgba(3,60,41,.28)" +
     "}" +
 
     ".noh-wa:hover{filter:brightness(1.05)}" +
 
     ".noh-wa:focus-visible{" +
-      "outline:3px solid #075b3b;" +
-      "outline-offset:2px" +
+      "outline:3px solid #075b3b;outline-offset:2px" +
     "}" +
 
     ".noh-wa svg{" +
-      "width:24px;" +
-      "height:24px;" +
-      "fill:currentColor;" +
-      "flex:0 0 auto" +
+      "width:24px;height:24px;fill:currentColor;flex:0 0 auto" +
     "}" +
 
     "@media(max-width:640px){" +
       ".noh-wa{" +
-        "padding:0;" +
-        "width:48px;" +
-        "min-height:48px;" +
-        "justify-content:center;" +
-        "left:12px;" +
-        "bottom:12px" +
+        "padding:0;width:48px;min-height:48px;" +
+        "justify-content:center;left:12px;bottom:12px" +
       "}" +
       ".noh-wa span{" +
-        "position:absolute;" +
-        "width:1px;" +
-        "height:1px;" +
-        "overflow:hidden;" +
-        "clip:rect(0 0 0 0)" +
+        "position:absolute;width:1px;height:1px;" +
+        "overflow:hidden;clip:rect(0 0 0 0)" +
       "}" +
     "}" +
 
     ".noh-wa-link svg{" +
-      "width:1em;" +
-      "height:1em;" +
-      "vertical-align:-.12em;" +
-      "margin-right:6px;" +
-      "fill:currentColor" +
+      "width:1em;height:1em;vertical-align:-.12em;" +
+      "margin-right:6px;fill:currentColor" +
     "}" +
 
     "@media print{" +
@@ -595,7 +595,7 @@
     st.textContent = CSS;
     document.head.appendChild(st);
 
-    /* International-style compact EN/FR language selector */
+    /* Compact international-style EN/FR selector */
     var box = document.createElement("div");
 
     box.className = "noh-lang";
@@ -617,7 +617,7 @@
       setLang(e.target.value);
     });
 
-    /* Place selector in the top navigation, preferably beside account actions. */
+    /* Put language control beside the existing account controls */
     var authHost = document.querySelector("#navLinks .nav-auth");
     var navHost =
       document.querySelector("#navLinks") ||
@@ -635,7 +635,21 @@
       document.body.appendChild(box);
     }
 
-    /* WhatsApp floating button */
+    /* Replace the account emoji with an outline profile icon.
+       Existing account button and dropdown event handlers are untouched. */
+    var accountAvatar = document.querySelector(
+      "#accountMenuButton .account-avatar"
+    );
+
+    if (accountAvatar) {
+      accountAvatar.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          '<circle cx="12" cy="8" r="3.5"></circle>' +
+          '<path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"></path>' +
+        '</svg>';
+    }
+
+    /* Existing WhatsApp floating button */
     if (!document.querySelector(".noh-wa")) {
       var a = document.createElement("a");
 
@@ -650,7 +664,7 @@
       document.body.appendChild(a);
     }
 
-    /* WhatsApp footer link */
+    /* Existing WhatsApp footer link */
     var groups = document.querySelectorAll(".footer-links");
     var last = groups.length ? groups[groups.length - 1] : null;
 
