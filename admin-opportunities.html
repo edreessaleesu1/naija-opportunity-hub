@@ -281,11 +281,9 @@ a:focus-visible{
 
       <div class="top">
         <strong id="formTitle">Add opportunity</strong>
-        <button
-          class="alt hide"
-          id="cancel"
-          type="button"
-        >Cancel edit</button>
+        <button class="alt hide" id="cancel" type="button">
+          Cancel edit
+        </button>
       </div>
 
       <div id="fmsg" aria-live="polite"></div>
@@ -303,12 +301,7 @@ a:focus-visible{
 
           <div>
             <label for="category">Category *</label>
-            <input
-              id="category"
-              list="cats"
-              required
-              maxlength="60"
-            >
+            <input id="category" list="cats" required maxlength="60">
             <datalist id="cats"></datalist>
           </div>
         </div>
@@ -334,29 +327,17 @@ a:focus-visible{
         <div class="row">
           <div>
             <label for="application_url">Application link</label>
-            <input
-              id="application_url"
-              type="url"
-              placeholder="https://"
-            >
+            <input id="application_url" type="url" placeholder="https://">
           </div>
 
           <div>
             <label for="source_url">Official source link</label>
-            <input
-              id="source_url"
-              type="url"
-              placeholder="https://"
-            >
+            <input id="source_url" type="url" placeholder="https://">
           </div>
         </div>
 
         <label for="image_url">Image URL</label>
-        <input
-          id="image_url"
-          type="url"
-          placeholder="https://"
-        >
+        <input id="image_url" type="url" placeholder="https://">
 
         <img
           id="prev"
@@ -398,22 +379,15 @@ a:focus-visible{
             Minimum 4 KB. Maximum 6 MB.
           </p>
 
-          <button
-            id="editImageUpload"
-            type="button"
-            class="alt"
-          >Upload / replace image</button>
+          <button id="editImageUpload" type="button" class="alt">
+            Upload / replace image
+          </button>
 
           <div id="editImageMsg" aria-live="polite"></div>
         </div>
 
         <label for="status">Publication status *</label>
-        <input
-          id="status"
-          list="stats"
-          required
-          maxlength="40"
-        >
+        <input id="status" list="stats" required maxlength="40">
         <datalist id="stats"></datalist>
 
         <label style="display:flex;gap:8px;align-items:center;font-weight:600">
@@ -430,16 +404,17 @@ a:focus-visible{
       </form>
     </section>
 
-    <!-- PUBLISHED OPPORTUNITIES -->
+    <!-- ALL OPPORTUNITY RECORDS -->
     <section class="card">
 
       <h2 style="margin-top:0;font-size:1.15rem">
-        Existing published opportunities
+        All Opportunity Records
       </h2>
 
       <p class="section-intro">
-        Search published opportunities, edit their details, upload a new image,
-        replace an existing image or delete a record.
+        Manage all opportunity records, including published, pending and
+        closed opportunities. Search, filter, edit details, replace images
+        or delete records.
       </p>
 
       <button
@@ -461,7 +436,7 @@ a:focus-visible{
         </select>
       </div>
 
-      <div id="list" aria-live="polite">Loading opportunities…</div>
+      <div id="list" aria-live="polite">Loading opportunity records…</div>
 
     </section>
 
@@ -505,6 +480,7 @@ var $ = function(id){
 var rows = [];
 var editId = null;
 var uploadInProgress = false;
+var passwordResetInProgress = false;
 
 var FIELDS = [
   "title",
@@ -645,12 +621,12 @@ async function init(){
 }
 
 /* =====================================================
-   LOAD PUBLISHED OPPORTUNITIES
+   LOAD ALL OPPORTUNITY RECORDS
    ===================================================== */
 
 async function load(){
 
-  $("list").textContent = "Loading published opportunities…";
+  $("list").textContent = "Loading opportunity records…";
   $("refresh").disabled = true;
   $("refresh").textContent = "Refreshing…";
 
@@ -673,7 +649,7 @@ async function load(){
 
     $("list").innerHTML =
       '<p class="msg err">'+
-      esc(error.message || "Unable to load opportunities.")+
+      esc(error.message || "Unable to load opportunity records.")+
       '</p>';
 
   }finally{
@@ -717,7 +693,7 @@ function populateFilters(){
 }
 
 /* =====================================================
-   RENDER OPPORTUNITIES
+   RENDER OPPORTUNITY RECORDS
    ===================================================== */
 
 function render(){
@@ -737,7 +713,7 @@ function render(){
 
   if(!filtered.length){
     $("list").innerHTML =
-      '<div class="empty-state">No published opportunities found.</div>';
+      '<div class="empty-state">No opportunity records match your search or selected status.</div>';
     return;
   }
 
@@ -775,13 +751,13 @@ function render(){
         '</div>'+
         '<div class="acts">'+
           '<button class="alt" type="button" data-upload="'+esc(item.id)+'">'+
-            (image ? 'Replace image' : 'Upload image')+
+            (image ? "Replace image" : "Upload image")+
           '</button>'+
           '<button class="alt" type="button" data-edit="'+esc(item.id)+'">'+
-            'Edit'+
+            "Edit"+
           '</button>'+
           '<button class="del" type="button" data-delete="'+esc(item.id)+'">'+
-            'Delete'+
+            "Delete"+
           '</button>'+
         '</div>'+
       '</article>'
@@ -836,7 +812,7 @@ function editOpportunity(id){
 
   $("verified").checked = !!item.verified_at;
 
-  $("formTitle").textContent = "Edit published opportunity";
+  $("formTitle").textContent = "Edit opportunity";
   $("cancel").classList.remove("hide");
   $("editImagePanel").classList.remove("hide");
 
@@ -907,7 +883,7 @@ function validateImage(file){
 }
 
 /* =====================================================
-   DIRECT PUBLISHED IMAGE UPLOAD
+   DIRECT OPPORTUNITY IMAGE UPLOAD
    ===================================================== */
 
 async function uploadOpportunityImage(id,file){
@@ -920,7 +896,7 @@ async function uploadOpportunityImage(id,file){
 
   if(!opportunity){
     throw new Error(
-      "Published opportunity not found. Refresh the list and try again."
+      "Opportunity not found. Refresh the list and try again."
     );
   }
 
@@ -933,14 +909,6 @@ async function uploadOpportunityImage(id,file){
   formData.append("source_page_url",opportunity.source_url || "");
   formData.append("replace_existing","true");
   formData.append("file",file,file.name);
-
-  /*
-    Use direct fetch here so the dashboard can show the actual
-    HTTP status and response body when the Edge Function fails.
-
-    Do not set Content-Type manually. The browser must add the
-    multipart/form-data boundary.
-  */
 
   var response;
 
@@ -958,7 +926,7 @@ async function uploadOpportunityImage(id,file){
   }catch(networkError){
 
     throw new Error(
-      "The upload request could not reach Supabase. Check your internet connection, " +
+      "The upload request could not reach Supabase. Check your internet connection, "+
       "then try again. Details: "+(networkError.message || "Network error")
     );
   }
@@ -1098,7 +1066,7 @@ $("editImageUpload").addEventListener("click",async function(){
 
   if(!editId){
     imageNote(
-      "Open an existing published opportunity using Edit first.",
+      "Open an existing opportunity using Edit first.",
       "err"
     );
     return;
@@ -1123,7 +1091,7 @@ $("editImageUpload").addEventListener("click",async function(){
   button.textContent = "Uploading…";
 
   imageNote(
-    "Uploading image to the published opportunity…",
+    "Uploading image to the opportunity…",
     "ok"
   );
 
@@ -1239,7 +1207,7 @@ $("list").addEventListener("click",async function(event){
 });
 
 /* =====================================================
-   CREATE AND UPDATE PUBLISHED OPPORTUNITIES
+   CREATE AND UPDATE OPPORTUNITIES
    ===================================================== */
 
 $("form").addEventListener("submit",async function(event){
@@ -1260,17 +1228,18 @@ $("form").addEventListener("submit",async function(event){
     payload[field] = value === "" ? null : value;
   });
 
-  if($("verified").checked){
-    payload.verified_at = new Date().toISOString();
-  }else if(editId){
-    var existing = rows.find(function(item){
-      return String(item.id) === String(editId);
-    });
+  /*
+   * Verification behaviour:
+   * - Checked: record today's verification timestamp.
+   * - Unchecked: clear any existing verification timestamp.
+   *
+   * This deliberately fixes the previous behaviour, which retained
+   * an old verified_at value after the checkbox was unticked.
+   */
 
-    payload.verified_at = existing
-      ? existing.verified_at
-      : null;
-  }
+  payload.verified_at = $("verified").checked
+    ? new Date().toISOString()
+    : null;
 
   var button = $("save");
   button.disabled = true;
@@ -1342,6 +1311,7 @@ $("form").addEventListener("submit",async function(event){
           $(field).value = value == null ? "" : value;
         });
 
+        $("verified").checked = !!updated.verified_at;
         $("editImagePanel").classList.remove("hide");
         updatePreview();
       }
@@ -1387,6 +1357,7 @@ $("pwForm").addEventListener("submit",async function(event){
   }
 
   $("pwSave").disabled = true;
+  $("pwSave").textContent = "Updating password…";
 
   try{
 
@@ -1410,12 +1381,28 @@ $("pwForm").addEventListener("submit",async function(event){
   }finally{
 
     $("pwSave").disabled = false;
+    $("pwSave").textContent = "Change password";
 
   }
 
 });
 
+/* =====================================================
+   PASSWORD RESET EMAIL
+   ===================================================== */
+
 $("pwMail").addEventListener("click",async function(){
+
+  if(passwordResetInProgress) return;
+
+  var button = $("pwMail");
+  var originalText = button.textContent;
+
+  passwordResetInProgress = true;
+  button.disabled = true;
+  button.textContent = "Sending reset link…";
+
+  passwordNote("Requesting password reset link…","ok");
 
   try{
 
@@ -1436,7 +1423,7 @@ $("pwMail").addEventListener("click",async function(){
     if(result.error) throw result.error;
 
     passwordNote(
-      "Password reset link sent to "+email+".",
+      "Password reset link sent to "+email+". Check your inbox.",
       "ok"
     );
 
@@ -1446,6 +1433,12 @@ $("pwMail").addEventListener("click",async function(){
       error.message || "Unable to send password reset link.",
       "err"
     );
+
+  }finally{
+
+    passwordResetInProgress = false;
+    button.disabled = false;
+    button.textContent = originalText;
 
   }
 
