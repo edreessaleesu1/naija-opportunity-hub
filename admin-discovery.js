@@ -1,3 +1,4 @@
+
 /*
  * Naija Opportunity Hub — Admin Discovery Dashboard
  *
@@ -35,6 +36,10 @@
   const PAGE_SIZE = 25;
   const AUTO_IMAGE_ROUNDS = 3;
   const IMAGE_ROUND_CAP = 25;
+
+  // Editorial validation standard enforced by the admin interface.
+  const MIN_DESCRIPTION_LENGTH = 350;
+  const MIN_DESCRIPTION_HEADINGS = 2;
 
   const $ = id => document.getElementById(id);
 
@@ -140,21 +145,6 @@
     }
   }
 
-  window.addEventListener("error", event => {
-    notice(
-      "Page error: " + (event.message || "unknown"),
-      true
-    );
-  });
-
-  window.addEventListener("unhandledrejection", event => {
-    notice(
-      "Page error: " +
-      (event.reason?.message || event.reason || "unknown"),
-      true
-    );
-  });
-
   async function patient(promise, milliseconds, description) {
     let timer;
 
@@ -256,6 +246,131 @@
     return session.user;
   }
 
+  window.addEventListener("error", event => {
+    notice(
+      "Page error: " + (event.message || "unknown"),
+      true
+    );
+  });
+
+  window.addEventListener("unhandledrejection", event => {
+    notice(
+      "Page error: " +
+      (event.reason?.message || event.reason || "unknown"),
+      true
+    );
+  });
+
+  /* ================================================================
+     OPPORTUNITY DESCRIPTION QUALITY
+  ================================================================= */
+
+  /*
+   * Description requirements:
+   *
+   *   1. At least 350 characters.
+   *   2. At least two section headings.
+   *
+   * Supported heading formats:
+   *   Markdown: ## Heading
+   *   Markdown: ### Heading
+   *   HTML:     <h2>Heading</h2>
+   *   HTML:     <h3>Heading</h3>
+   *   HTML:     <h4>Heading</h4>
+   *
+   * This check measures editorial completeness. It does not establish
+   * that the information is factually correct. Administrators must
+   * still verify details against the official source.
+   */
+
+  function descriptionQuality(value) {
+    const description = String(value ?? "").trim();
+
+    const markdownHeadings = [
+      ...description.matchAll(
+        /^\s{0,3}#{1,3}\s+.+$/gm
+      )
+    ];
+
+    const htmlHeadings = [
+      ...description.matchAll(
+        /<h[2-4](?:\s[^>]*)?>[\s\S]*?<\/h[2-4]>/gi
+      )
+    ];
+
+    const headings = [
+      ...markdownHeadings,
+      ...htmlHeadings
+    ];
+
+    const headingCount = headings.length;
+
+    const characterCount = description.length;
+
+    const lengthPassed =
+      characterCount >= MIN_DESCRIPTION_LENGTH;
+
+    const headingsPassed =
+      headingCount >= MIN_DESCRIPTION_HEADINGS;
+
+    return {
+      characters: characterCount,
+      headings: headingCount,
+      lengthPassed,
+      headingsPassed,
+      valid: lengthPassed && headingsPassed
+    };
+  }
+
+  function renderDescriptionQuality(value) {
+    const status = $("descriptionQuality");
+    const preview = $("descriptionPreview");
+
+    const description = String(value ?? "").trim();
+    const quality = descriptionQuality(description);
+
+    if (status) {
+      if (quality.valid) {
+        status.textContent =
+          `Description quality passed: ` +
+          `${quality.characters} characters and ` +
+          `${quality.headings} section headings.`;
+      } else {
+        const problems = [];
+
+        if (!quality.lengthPassed) {
+          problems.push(
+            `${quality.characters}/${MIN_DESCRIPTION_LENGTH} characters`
+          );
+        }
+
+        if (!quality.headingsPassed) {
+          problems.push(
+            `${quality.headings}/${MIN_DESCRIPTION_HEADINGS} section headings`
+          );
+        }
+
+        status.textContent =
+          "Description needs improvement: " +
+          problems.join(" and ") +
+          ".";
+      }
+
+      status.dataset.state =
+        quality.valid ? "valid" : "invalid";
+
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+    }
+
+    if (preview) {
+      preview.textContent = description ||
+        "Your formatted opportunity description preview will appear here.";
+    }
+
+    return quality;
+  }
+
   /* ================================================================
      OPPORTUNITY VALIDATION
   ================================================================= */
@@ -287,7 +402,7 @@
 
         if (
           key === "description" &&
-          value.length < 30
+          !descriptionQuality(value).valid
         ) {
           return true;
         }
@@ -471,7 +586,7 @@
       Boolean(row.title?.trim()) &&
       Boolean(row.organization?.trim()) &&
       Boolean(row.category?.trim()) &&
-      String(row.description || "").trim().length >= 30 &&
+      descriptionQuality(row.description).valid &&
       String(row.eligibility || "").trim().length >= 20 &&
       Boolean(safeHttps(row.application_url)) &&
       Boolean(safeHttps(row.source_url))
@@ -1607,6 +1722,9 @@
     $("eligibility").value = row.eligibility || "";
     $("officialVerified").checked = false;
 
+    // Immediately show the quality state for the loaded description.
+    renderDescriptionQuality($("description").value);
+
     $("sourceSummary").textContent =
       `Source: ${row.source_name || "Not supplied"}. ` +
       "This is only a discovery lead. Check the organisation's official site, " +
@@ -1697,9 +1815,32 @@
       return;
     }
 
-    if (opportunity.description.length < 30) {
+    // Enforce the same description standard used by queue readiness
+    // and bulk approval. Do not rely on the HTML minlength attribute.
+    const descriptionCheck =
+      descriptionQuality(opportunity.description);
+
+    renderDescriptionQuality(opportunity.description);
+
+    if (!descriptionCheck.valid) {
+      const problems = [];
+
+      if (!descriptionCheck.lengthPassed) {
+        problems.push(
+          `at least ${MIN_DESCRIPTION_LENGTH} characters`
+        );
+      }
+
+      if (!descriptionCheck.headingsPassed) {
+        problems.push(
+          `at least ${MIN_DESCRIPTION_HEADINGS} section headings`
+        );
+      }
+
       notice(
-        "The description must contain at least 30 characters.",
+        "Approval blocked: the description must contain " +
+        problems.join(" and ") +
+        ". Use only details confirmed by the official source.",
         true
       );
 
@@ -1778,8 +1919,9 @@
     if (notReady.length) {
       notice(
         `${notReady.length} selected record(s) are not ready. ` +
-        "Each needs verified eligibility, organisation, description, " +
-        "links and its own validated image.",
+        "Each needs verified eligibility, organisation, a description " +
+        "of at least 350 characters with two section headings, " +
+        "valid links and its own validated image.",
         true
       );
 
@@ -2130,6 +2272,17 @@
     $("approveForm")?.addEventListener(
       "submit",
       approveOne
+    );
+
+    // Update the description quality indicator as the administrator
+    // types or pastes content into the review form.
+    $("description")?.addEventListener("input", event => {
+      renderDescriptionQuality(event.target.value);
+    });
+
+    // Initialise the indicator for an already populated form.
+    renderDescriptionQuality(
+      $("description")?.value || ""
     );
 
     $("closeDialog")?.addEventListener("click", () => {
