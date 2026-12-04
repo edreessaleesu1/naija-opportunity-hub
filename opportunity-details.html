@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,380 +6,618 @@
   <meta charset="UTF-8">
   <meta name="google-adsense-account" content="ca-pub-6140977755982286">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="Explore verified scholarships, jobs, internships, grants, fellowships and training opportunities on Naija Opportunity Hub.">
-  <meta name="theme-color" content="#ffffff">
-
+  <meta name="theme-color" content="#fbfaf6">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" href="/naija-opportunity-hub-logo.png">
-
   <title>Opportunity Details | Naija Opportunity Hub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --ink: #14221c;
-      --brand: #0b4d39;
-      --brand-dark: #08382a;
-      --brand-tint: #eef4f1;
-      --text: #26332d;
-      --muted: #66736c;
-      --rule: #dbe1dd;
-      --bg: #f3f5f4;
-      --white: #ffffff;
+      --ink: #17251e;
+      --brand: #086b45;
+      --brand-dark: #064b32;
+      --gold: #c49a43;
+      --text: #35433b;
+      --muted: #778078;
+      --rule: #e6e5dc;
+      --paper: #fbfaf6;
+      --white: #fff;
       --danger: #a63232;
-      --amber: #8a5a00;
+      --amber: #946514;
+      --content: 1160px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; background: var(--bg); }
-
+    html { scroll-behaviour: smooth; background: var(--paper); }
     body {
       font-family: Inter, Arial, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      background: var(--paper);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin: auto; }
 
-    .wrap { width: min(1180px, calc(100% - 48px)); margin: auto; }
-
-    /* HEADER */
-
+    /* Header */
     .details-header {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251,250,246,.96);
       border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(12px);
     }
-
     .header-inner {
-      min-height: 64px;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 38px; height: 38px; object-fit: contain; }
-
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand img { width: 39px; height: 39px; object-fit: contain; }
     .brand-name {
-      display: block; color: var(--ink);
-      font-size: 1rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+      display: block;
+      color: var(--ink);
+      font-size: .98rem;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      white-space: nowrap;
     }
-
     .brand-tagline { display: none; }
-
-    .site-nav { display: flex; align-items: center; gap: 26px; }
-
+    .site-nav { display: flex; align-items: center; gap: 27px; }
     .site-nav a, .back-link {
-      color: var(--text); font-size: .86rem; font-weight: 500; white-space: nowrap;
+      color: var(--text);
+      font-size: .84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color .2s ease;
     }
-
     .site-nav a:hover, .back-link:hover { color: var(--brand); }
-    .back-link { padding: 0; border: 0; background: none; }
 
-    /* BREADCRUMB */
-
-    .breadcrumb { padding: 20px 0 14px; color: var(--muted); font-size: .8rem; }
-    .breadcrumb a { color: var(--brand); font-weight: 500; }
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 25px 0 21px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .breadcrumb a { color: var(--brand); font-weight: 600; }
     .breadcrumb a:hover { text-decoration: underline; }
-    .breadcrumb span { color: var(--text); font-weight: 500; }
+    .breadcrumb span { color: var(--ink); font-weight: 600; }
 
-    /* LAYOUT */
-
+    /* Main layout */
     .details-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 316px;
-      gap: 28px; align-items: start; padding-bottom: 72px;
+      grid-template-columns: minmax(0, 1fr) 265px;
+      gap: 68px;
+      align-items: start;
+      padding: 5px 0 90px;
     }
-
     .main-column { min-width: 0; }
 
-    /* LISTING HEADER */
-
+    /* Opportunity heading */
     .opportunity-hero {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      overflow: hidden;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
     }
-
-    .hero-content { padding: 30px 34px 0; }
-
+    .hero-content { padding: 5px 0 0; }
     .category-badge {
-      display: block; margin-bottom: 10px;
-      color: var(--brand); font-size: .74rem; font-weight: 700;
-      letter-spacing: .09em; text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 15px;
+      color: var(--brand);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-
+    .category-badge::before {
+      content: "";
+      display: inline-block;
+      width: 19px;
+      height: 2px;
+      margin: 0 9px 4px 0;
+      background: var(--gold);
+    }
     .opportunity-title {
+      max-width: 850px;
       color: var(--ink);
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
-      font-weight: 700; line-height: 1.25; letter-spacing: -.02em;
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.17;
+      letter-spacing: -.055em;
       overflow-wrap: anywhere;
     }
-
-    .organisation { margin-top: 8px; color: var(--muted); font-size: .98rem; font-weight: 500; }
-
-    .chip-row { margin-top: 14px; }
-
-    .verified, .unverified {
-      display: none; align-items: center; gap: 6px;
-      font-size: .8rem; font-weight: 500;
+    .organisation {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 500;
     }
-
+    .chip-row { margin-top: 15px; }
+    .verified, .unverified {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
     .verified { color: var(--brand); }
     .verified.visible { display: inline-flex; }
-    .verified::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
-
+    .verified::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
     .unverified { color: var(--amber); }
     .unverified:not([hidden]) { display: inline-flex; flex-wrap: wrap; }
-    .unverified::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c98a00; }
-    .verified a, .unverified a { color: inherit; font-weight: 600; text-decoration: underline; }
-
+    .unverified::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c98a00;
+    }
+    .verified a, .unverified a {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .closed-notice {
-      margin-top: 16px; padding: 12px 14px;
-      color: #6d2222; background: #fbf1f0;
-      border: 1px solid #ecc9c6; border-left: 3px solid var(--danger);
-      border-radius: 4px; font-size: .86rem;
+      margin-top: 22px;
+      padding: 12px 0;
+      color: var(--danger);
+      border-top: 1px solid #e8c9c5;
+      border-bottom: 1px solid #e8c9c5;
+      font-size: .86rem;
+    }
+    .closed-notice a {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: underline;
     }
 
-    .closed-notice a { color: var(--brand-dark); font-weight: 600; text-decoration: underline; }
-
-    /* SUMMARY TABLE */
-
+    /* Opportunity facts */
     .facts {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: 26px -34px 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 30px 0 0;
+      padding: 19px 0;
       border-top: 1px solid var(--rule);
-      background: #fafbfa;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
     }
-
-    .fact { min-width: 0; padding: 16px 20px; border-right: 1px solid var(--rule); }
-    .fact:first-child { padding-left: 34px; }
+    .fact {
+      min-width: 0;
+      padding: 0 15px;
+      border-right: 1px solid var(--rule);
+    }
+    .fact:first-child { padding-left: 0; }
     .fact:last-child { border-right: 0; }
-
     .fact span {
-      display: block; color: var(--muted);
-      font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+      display: block;
+      color: var(--muted);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
     }
-
     .fact strong {
-      display: block; margin-top: 4px; color: var(--ink);
-      font-size: .9rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere;
+      display: block;
+      margin-top: 5px;
+      color: var(--ink);
+      font-size: .86rem;
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
-
-    .fact em { display: block; margin-top: 1px; color: var(--muted); font-size: .76rem; font-style: normal; font-weight: 500; }
+    .fact em {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-style: normal;
+      font-weight: 500;
+    }
     .fact.soon em { color: var(--amber); }
     .fact.closed em { color: var(--danger); }
 
-    /* IMAGE */
-
-    .hero-image { display: none; border-top: 1px solid var(--rule); background: #eef1ef; }
+    /* Opportunity image */
+    .hero-image {
+      display: none;
+      margin-top: 25px;
+      background: #f0efe8;
+    }
     .hero-image:has(img.loaded) { display: block; }
     .hero-image.no-image { display: none !important; }
-    .hero-image img { display: none; width: 100%; max-height: 440px; object-fit: contain; margin: 0 auto; }
+    .hero-image img {
+      display: none;
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
     .hero-image img.loaded { display: block; }
     .hero-image img.hero-backdrop { display: none !important; }
 
-    /* DESCRIPTION */
-
+    /* Description */
     .info-card {
-      margin-top: 20px; padding: 30px 34px 34px;
-      background: var(--white); border: 1px solid var(--rule); border-radius: 6px;
+      margin-top: 40px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
     }
-
     .info-card h2 {
-      margin-bottom: 18px; padding-bottom: 12px;
-      color: var(--ink); border-bottom: 1px solid var(--rule);
-      font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em;
+      margin-bottom: 23px;
+      padding-bottom: 13px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -.035em;
     }
-
-    .plain { color: var(--text); font-size: .96rem; line-height: 1.8; overflow-wrap: anywhere; }
-
+    .plain {
+      color: var(--text);
+      font-size: .96rem;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
     .plain h3 {
-      margin: 28px 0 8px; color: var(--ink);
-      font-size: 1rem; font-weight: 700; line-height: 1.4;
+      margin: 31px 0 9px;
+      color: var(--ink);
+      font-size: 1.03rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -.02em;
     }
-
     .plain h3:first-child { margin-top: 0; }
-    .plain p { margin: 0 0 14px; color: var(--text); font-size: .96rem; line-height: 1.8; }
-    .plain ul, .plain ol { margin: 4px 0 18px; padding-left: 1.4rem; }
-    .plain li { padding: 2px 0 2px 4px; line-height: 1.7; }
+    .plain p {
+      margin: 0 0 17px;
+      color: var(--text);
+      font-size: .96rem;
+      line-height: 1.9;
+    }
+    .plain ul, .plain ol {
+      margin: 5px 0 20px;
+      padding-left: 1.5rem;
+    }
+    .plain li { padding: 3px 0 3px 5px; line-height: 1.8; }
     .plain li::marker { color: var(--brand); }
-    .plain strong { color: var(--ink); font-weight: 600; }
+    .plain strong { color: var(--ink); font-weight: 700; }
 
-    /* APPLY PANEL */
-
+    /* Application action */
     .description-application {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 260px);
-      align-items: center; gap: 24px;
-      margin-top: 32px; padding: 22px 24px;
-      background: var(--brand-tint);
-      border: 1px solid #d3e1da; border-radius: 6px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      margin-top: 38px;
+      padding: 23px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
     }
-
-    .application-copy h3 { margin: 0 0 4px; color: var(--ink); font-size: 1rem; font-weight: 700; }
-    .application-copy p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
-
+    .application-copy h3 {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .application-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.65;
+    }
     .apply-button, .secondary-button {
-      display: flex; width: 100%; min-height: 46px;
-      align-items: center; justify-content: center;
-      padding: 11px 18px; border-radius: 4px;
-      font-size: .9rem; font-weight: 600; text-align: center;
-      transition: background .15s ease, border-color .15s ease;
+      display: inline-flex;
+      min-height: 45px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 19px;
+      border: 1px solid var(--brand);
+      border-radius: 3px;
+      font-size: .83rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
     }
-
-    .apply-button { color: #fff; background: var(--brand); border: 1px solid var(--brand); }
-    .apply-button:hover { color: #fff; background: var(--brand-dark); border-color: var(--brand-dark); }
-
+    .apply-button {
+      color: #fff;
+      background: var(--brand);
+      white-space: nowrap;
+    }
+    .apply-button:hover {
+      color: #fff;
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+    }
     .apply-button.disabled {
-      color: #fff; background: #8a948f; border-color: #8a948f;
-      cursor: not-allowed; pointer-events: none;
+      color: #fff;
+      background: #89938d;
+      border-color: #89938d;
+      cursor: not-allowed;
+      pointer-events: none;
     }
 
-    /* SIDEBAR */
-
-    .sidebar { position: sticky; top: 84px; display: grid; gap: 16px; }
-
+    /* Sidebar — deliberately unboxed */
+    .sidebar {
+      position: sticky;
+      top: 94px;
+      display: block;
+      padding-top: 6px;
+    }
     .action-card, .quick-info {
-      padding: 22px; background: var(--white);
-      border: 1px solid var(--rule); border-radius: 6px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
     }
-
     .action-card h2, .quick-info h3 {
-      margin-bottom: 16px; padding-bottom: 12px;
-      color: var(--ink); border-bottom: 1px solid var(--rule);
-      font-size: .95rem; font-weight: 700;
+      margin-bottom: 17px;
+      padding-bottom: 12px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      font-size: .96rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
     }
-
-    .deadline-box { margin-bottom: 16px; }
-
+    .deadline-box { margin-bottom: 18px; }
     .deadline-box span {
-      display: block; margin-bottom: 3px; color: var(--muted);
-      font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
     }
-
-    .deadline-box strong { color: var(--ink); font-size: 1.02rem; font-weight: 700; }
+    .deadline-box strong {
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 800;
+    }
     .deadline-box.expired strong { color: var(--danger); }
-
     .secondary-button {
-      margin-top: 10px; color: var(--brand-dark);
-      background: #fff; border: 1px solid #b9c7bf;
+      display: flex;
+      width: 100%;
+      margin-top: 10px;
+      color: var(--brand);
+      background: transparent;
+      border-color: #c8d3ca;
     }
-
-    .secondary-button:hover { background: var(--brand-tint); border-color: var(--brand); }
-    .bookmark-button.is-saved { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .secondary-button:hover {
+      color: var(--brand-dark);
+      background: #f0f4ed;
+      border-color: var(--brand);
+    }
+    .bookmark-button.is-saved {
+      color: #fff;
+      background: var(--brand);
+      border-color: var(--brand);
+    }
     .bookmark-button:disabled { opacity: .6; cursor: not-allowed; }
-
     .source-link {
-      display: block; margin-top: 14px; color: var(--brand);
-      font-size: .84rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere;
+      display: block;
+      margin-top: 15px;
+      color: var(--brand);
+      font-size: .81rem;
+      font-weight: 700;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
-
-    .source-link:hover { text-decoration: underline; }
+    .source-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     #reportLink { color: var(--muted); font-weight: 500; }
-
+    .quick-info { margin-top: 35px; }
     .quick-info p {
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 11px 0; border-bottom: 1px solid var(--rule);
-      color: var(--text); font-size: .86rem; overflow-wrap: anywhere;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      color: var(--text);
+      font-size: .82rem;
+      overflow-wrap: anywhere;
     }
-
-    .quick-info p:last-child { border-bottom: 0; padding-bottom: 0; }
-
+    .quick-info p:last-child { border-bottom: 0; }
     .quick-info strong {
-      color: var(--muted); font-size: .7rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted);
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
     }
 
-    /* RELATED */
-
-    .more-like { margin-top: 28px; }
-    .more-like h2 { margin-bottom: 12px; color: var(--ink); font-size: 1.05rem; font-weight: 700; }
-    .more-all { display: inline-block; margin-top: 14px; color: var(--brand); font-size: .88rem; font-weight: 600; }
+    /* Related opportunities */
+    .more-like { margin-top: 48px; }
+    .more-like h2 {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.035em;
+    }
+    .more-all {
+      display: inline-block;
+      margin-top: 17px;
+      color: var(--brand);
+      font-size: .84rem;
+      font-weight: 700;
+    }
     .more-all:hover { text-decoration: underline; }
-
-    .nlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    @media (min-width: 760px) { .nlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    .nrow { min-width: 0; padding: 16px 18px; background: var(--white); border: 1px solid var(--rule); border-radius: 6px; }
-    .nrow:hover { border-color: #aebfb5; }
-
-    .ncat { display: block; margin-bottom: 5px; color: var(--brand); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .ntitle { margin: 0; font-size: .95rem; line-height: 1.4; font-weight: 600; }
+    .nlist { display: grid; grid-template-columns: 1fr; }
+    .nrow {
+      min-width: 0;
+      padding: 17px 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 0;
+    }
+    .nrow:first-child { border-top: 1px solid var(--rule); }
+    .ncat {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--brand);
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .ntitle { margin: 0; font-size: .94rem; line-height: 1.5; font-weight: 700; }
     .ntitle a { color: var(--ink); }
     .ntitle a:hover { color: var(--brand); text-decoration: underline; }
-    .norg { margin-top: 3px; color: var(--muted); font-size: .8rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .nmeta { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--text); font-size: .78rem; font-weight: 500; }
+    .norg {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .78rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .nmeta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 600;
+    }
     .nmeta.is-soon { color: var(--amber); }
     .nmeta.is-closed { color: var(--danger); }
 
-    /* LOADING AND ERROR */
-
+    /* Loading and error */
     .status-panel {
-      margin: 24px auto 72px; padding: 56px 24px;
-      background: var(--white); border: 1px solid var(--rule); border-radius: 6px; text-align: center;
+      margin: 25px auto 80px;
+      padding: 55px 20px;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      text-align: center;
     }
-
-    .status-panel h2 { margin-bottom: 8px; color: var(--ink); font-size: 1.15rem; }
-    .status-panel p { color: var(--muted); font-size: .9rem; }
+    .status-panel h2 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .status-panel p { color: var(--muted); font-size: .88rem; }
     .status-panel.error h2 { color: var(--danger); }
-    .status-panel .apply-button { display: inline-flex; width: auto; margin-top: 20px; }
-
+    .status-panel .apply-button { margin-top: 20px; }
     .spinner {
-      width: 32px; height: 32px; margin: 0 auto 16px;
-      border: 3px solid var(--brand-tint); border-top-color: var(--brand);
-      border-radius: 50%; animation: spin .8s linear infinite;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 16px;
+      border: 3px solid #e2e9e2;
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* FOOTER */
-
-    .details-footer { color: rgba(255,255,255,.72); background: #0f1f19; font-size: .84rem; text-align: left; }
-    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 48px 0 36px; }
-    .footer-brand strong { display: block; margin-bottom: 10px; color: #fff; font-size: 1rem; font-weight: 700; }
-    .footer-brand p { max-width: 340px; line-height: 1.7; }
-    .details-footer h4 { margin-bottom: 14px; color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    /* Footer */
+    .details-footer {
+      color: rgba(255,255,255,.72);
+      background: #10251b;
+      font-size: .82rem;
+      text-align: left;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding: 49px 0 36px;
+    }
+    .footer-brand strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .footer-brand p { max-width: 340px; line-height: 1.8; }
+    .details-footer h4 {
+      margin-bottom: 14px;
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
     .details-footer ul { list-style: none; }
     .details-footer li { margin-bottom: 9px; }
     .details-footer a:hover { color: #fff; text-decoration: underline; }
-    .footer-base { padding: 18px 0 26px; border-top: 1px solid rgba(255,255,255,.12); font-size: .78rem; line-height: 1.7; }
+    .footer-base {
+      padding: 18px 0 25px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      font-size: .76rem;
+      line-height: 1.8;
+    }
 
-    /* RESPONSIVE */
-
+    /* Responsive */
     @media (max-width: 900px) {
-      .details-layout { grid-template-columns: minmax(0, 1fr); }
-      .sidebar { position: static; }
+      .details-layout { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+      .sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        padding-top: 28px;
+        border-top: 1px solid var(--rule);
+      }
+      .quick-info { margin-top: 0; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
-
     @media (max-width: 640px) {
-      .wrap { width: calc(100% - 32px); }
-      .header-inner { min-height: 58px; gap: 12px; }
-      .brand img { width: 32px; height: 32px; }
-      .brand-name { font-size: .9rem; }
-      .site-nav { gap: 16px; }
+      .wrap { width: calc(100% - 34px); }
+      .header-inner { min-height: 61px; gap: 10px; }
+      .brand img { width: 33px; height: 33px; }
+      .brand-name { font-size: .84rem; }
+      .site-nav { gap: 14px; }
+      .site-nav a { font-size: .76rem; }
       .site-nav .nav-extra { display: none; }
-      .hero-content { padding: 22px 20px 0; }
-      .facts { grid-template-columns: 1fr 1fr; margin: 22px -20px 0; }
-      .fact { padding: 13px 20px; border-bottom: 1px solid var(--rule); }
-      .fact:first-child { padding-left: 20px; }
-      .fact:nth-child(2n) { border-right: 0; }
-      .fact:nth-last-child(-n+2) { border-bottom: 0; }
-      .info-card { padding: 22px 20px 24px; }
-      .description-application { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 26px; }
+      .breadcrumb { padding: 20px 0 17px; }
+      .details-layout { padding-bottom: 55px; }
+      .opportunity-title { font-size: clamp(1.7rem, 8vw, 2.25rem); }
+      .facts { grid-template-columns: 1fr 1fr; row-gap: 17px; }
+      .fact { padding: 0 12px; }
+      .fact:first-child { padding-left: 0; }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(3) { padding-left: 0; }
+      .fact:nth-child(4) { border-right: 0; }
+      .description-application { grid-template-columns: 1fr; gap: 15px; }
+      .apply-button { width: 100%; }
+      .sidebar { grid-template-columns: 1fr; gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 37px 0 28px; }
+      .footer-brand { grid-column: 1 / -1; }
     }
-
+    @media (max-width: 380px) {
+      .brand-name { font-size: .76rem; }
+      .site-nav { gap: 10px; }
+      .site-nav a { font-size: .7rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 
@@ -389,7 +628,6 @@
 
   <header class="details-header">
     <div class="wrap header-inner">
-
       <a href="/" class="brand">
         <img src="/naija-opportunity-hub-logo.png" alt="Naija Opportunity Hub logo" onerror="this.style.display='none'">
         <span>
@@ -404,12 +642,10 @@
         <a href="/guides" class="nav-extra">Guides</a>
         <a href="/how-we-verify" class="nav-extra">How we verify</a>
       </nav>
-
     </div>
   </header>
 
   <main class="wrap">
-
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a> &nbsp;/&nbsp;
       <a href="/category">Opportunities</a> &nbsp;/&nbsp;
@@ -429,17 +665,11 @@
     </section>
 
     <div id="detailsContent" class="details-layout" hidden>
-
       <div class="main-column">
-
         <article class="opportunity-hero">
-
           <div class="hero-content">
-
             <span id="opportunityCategory" class="category-badge">Opportunity</span>
-
             <h1 id="opportunityTitle" class="opportunity-title">Opportunity title</h1>
-
             <p id="opportunityOrganisation" class="organisation"></p>
 
             <div class="chip-row">
@@ -474,20 +704,16 @@
                 <strong id="factPostedVal">—</strong>
               </div>
             </div>
-
           </div>
 
           <div class="hero-image">
             <img id="opportunityBackdrop" class="hero-backdrop" alt="" aria-hidden="true">
             <img id="opportunityImage" alt="Opportunity image">
           </div>
-
         </article>
 
         <section class="info-card">
-
           <h2>Description</h2>
-
           <div class="plain" id="opportunityDescription">
             <p>Opportunity description will appear here.</p>
           </div>
@@ -499,7 +725,6 @@
             </div>
             <a id="applyButton" class="apply-button js-apply disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Application link unavailable</a>
           </div>
-
         </section>
 
         <div class="noh-ad" data-ad-slot="" hidden></div>
@@ -509,25 +734,20 @@
           <div class="nlist" id="moreList"></div>
           <a class="more-all" id="moreAll" href="/category">View all opportunities</a>
         </section>
-
       </div>
 
       <aside class="sidebar">
-
         <section class="action-card">
           <h2>Application</h2>
-
           <div class="deadline-box" id="deadlineBox">
             <span>Deadline</span>
             <strong id="sidebarDeadline">Not specified</strong>
           </div>
 
           <button id="bookmarkButton" class="secondary-button bookmark-button" type="button" aria-pressed="false" disabled>Save opportunity</button>
-
           <button id="shareButton" class="secondary-button" type="button">Share this opportunity</button>
 
           <a id="reportLink" class="source-link" href="/contact?subject=report">Report an issue with this listing</a>
-
           <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>View original source</a>
         </section>
 
@@ -537,11 +757,8 @@
           <p><strong>Verification</strong><span id="quickVerification">Verification information unavailable</span></p>
           <p><strong>Applications</strong>Submitted through the official organisation</p>
         </section>
-
       </aside>
-
     </div>
-
   </main>
 
   <footer class="details-footer">
@@ -582,7 +799,6 @@
   </footer>
 
   <!-- SHARED NOH SCRIPTS -->
-
   <script src="/auth.js?v=37"></script>
   <script defer src="/pwa.js"></script>
   <script defer src="/noh-extras.js?v=1"></script>
@@ -594,18 +810,12 @@
     window.NOH_DEFER_PAGEVIEW = true;
 
     /* SUPABASE CONFIGURATION */
-
-    const SUPABASE_URL =
-      "https://djxornmwvkauhkcuhgxc.supabase.co";
-
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_EDReCY3JcN4vMuypVfqcMQ_GcTEVuBq";
-
+    const SUPABASE_URL = "https://djxornmwvkauhkcuhgxc.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EDReCY3JcN4vMuypVfqcMQ_GcTEVuBq";
     const TABLE_NAME = "opportunities";
     const BOOKMARKS_KEY = "noh_bookmarks_v1";
 
     const $ = id => document.getElementById(id);
-
     const loadingState = $("loadingState");
     const errorState = $("errorState");
     const detailsContent = $("detailsContent");
@@ -614,7 +824,6 @@
     let currentOpportunityId = null;
 
     /* GENERAL HELPERS */
-
     const setText = (id, value) => {
       const element = $(id);
       if (element) element.textContent = value || "";
@@ -657,7 +866,6 @@
       if (!value) return { text: "Ongoing", cls: "" };
 
       const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
-
       const date = match
         ? new Date(+match[1], +match[2] - 1, +match[3])
         : new Date(value);
@@ -723,7 +931,6 @@
     }
 
     /* DATE FORMATTING */
-
     function parseDate(value) {
       if (!value) return null;
 
@@ -743,7 +950,6 @@
 
     function formatDate(value) {
       const date = parseDate(value);
-
       if (!date) return "";
 
       return new Intl.DateTimeFormat("en-GB", {
@@ -754,29 +960,23 @@
     }
 
     /* SAFE URL VALIDATION */
-
     function safeURL(value) {
       if (!value) return "";
 
       try {
         const url = new URL(String(value).trim());
 
-        if (
-          url.protocol !== "https:" &&
-          url.protocol !== "http:"
-        ) {
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
           return "";
         }
 
         return url.href;
-
       } catch {
         return "";
       }
     }
 
     /* ERROR HANDLING */
-
     function showError(message, title = "Opportunity unavailable") {
       loadingState.hidden = true;
       detailsContent.hidden = true;
@@ -791,7 +991,6 @@
     }
 
     /* BOOKMARK INTEGRATION */
-
     function updateBookmarkButton() {
       if (!bookmarkButton || !currentOpportunityId) return;
 
@@ -813,16 +1012,13 @@
 
         bookmarkButton.disabled = false;
         bookmarkButton.classList.toggle("is-saved", saved);
-
         bookmarkButton.setAttribute("aria-pressed", String(saved));
 
         bookmarkButton.textContent = saved
           ? "Saved to your list"
           : "Save opportunity";
-
       } catch (error) {
         console.error("NOH bookmark status error:", error);
-
         bookmarkButton.disabled = true;
         bookmarkButton.textContent = "Saved status unavailable";
       }
@@ -843,13 +1039,10 @@
     async function isSignedIn() {
       try {
         const client = window.NOH_SUPABASE_CLIENT;
-
         if (!client) return false;
 
         const { data } = await client.auth.getSession();
-
         return Boolean(data?.session?.user);
-
       } catch {
         return false;
       }
@@ -897,15 +1090,11 @@
         }
 
         updateBookmarkButton();
-
       } catch (error) {
         console.error("NOH bookmark update error:", error);
-
         bookmarkButton.textContent = "Could not update saved list";
 
-        alert(
-          "We could not update your saved opportunities. Please try again."
-        );
+        alert("We could not update your saved opportunities. Please try again.");
       }
     });
 
@@ -916,7 +1105,6 @@
     });
 
     /* PROFESSIONAL DESCRIPTION RENDERER */
-
     function buildDescription(data) {
       const box = $("opportunityDescription");
       box.replaceChildren();
@@ -1018,7 +1206,6 @@
             const heading = document.createElement("h3");
             heading.textContent = headingText(line);
             target.appendChild(heading);
-
             continue;
           }
 
@@ -1032,14 +1219,12 @@
 
             if (!list || listType !== type) {
               flushList();
-
               list = document.createElement(type);
               listType = type;
             }
 
             const li = document.createElement("li");
             appendInlineText(li, (bullet || numbered)[1].trim());
-
             list.appendChild(li);
             continue;
           }
@@ -1056,10 +1241,8 @@
         appendRichText(box, description);
       } else {
         const p = document.createElement("p");
-
         p.textContent =
           "A detailed description has not been provided. Please consult the official source for complete information.";
-
         box.appendChild(p);
       }
 
@@ -1077,7 +1260,6 @@
         if (!alreadyIncluded) {
           const heading = document.createElement("h3");
           heading.textContent = "Eligibility Requirements";
-
           box.appendChild(heading);
           appendRichText(box, eligibility);
         }
@@ -1085,7 +1267,6 @@
     }
 
     /* APPLY BUTTON */
-
     function setApply(element, url, closed) {
       if (!element) return;
 
@@ -1098,7 +1279,6 @@
           "aria-label",
           "Apply for this opportunity on the official website"
         );
-
       } else {
         element.removeAttribute("href");
         element.classList.add("disabled");
@@ -1111,7 +1291,6 @@
     }
 
     /* RELATED OPPORTUNITIES */
-
     async function loadMoreLike(data) {
       try {
         const query = new URLSearchParams({
@@ -1142,7 +1321,6 @@
           if (!item.deadline) return true;
 
           const deadline = parseDate(item.deadline);
-
           return deadline && deadline >= today;
         }).slice(0, 4);
 
@@ -1161,18 +1339,15 @@
 
         $("moreAll").textContent =
           "View all " +
-          (category ? category.toLowerCase() : "opportunities") +
-          "";
+          (category ? category.toLowerCase() : "opportunities");
 
         $("moreLike").hidden = false;
-
       } catch (error) {
         console.error("Related opportunities unavailable:", error);
       }
     }
 
     /* AVOID GENERIC REPEATED HERO IMAGES */
-
     async function hideGenericHero(url, heroBox) {
       try {
         const response = await fetch(
@@ -1190,14 +1365,12 @@
         if (rows.length > 2) {
           heroBox.classList.add("no-image");
         }
-
       } catch {
         /* Keep the image if the check fails. */
       }
     }
 
     /* LOAD OPPORTUNITY FROM SUPABASE */
-
     async function loadOpportunity() {
       const params = new URLSearchParams(window.location.search);
       const opportunityId = params.get("id");
@@ -1252,7 +1425,6 @@
         );
 
         const responseBody = await response.text();
-
         let opportunities;
 
         try {
@@ -1298,7 +1470,6 @@
         }
 
         displayOpportunity(record);
-
       } catch (error) {
         console.error("Opportunity loading error:", error);
 
@@ -1310,7 +1481,6 @@
     }
 
     /* DISPLAY OPPORTUNITY */
-
     function displayOpportunity(data) {
       initialiseBookmarkButton(data.id);
 
@@ -1335,7 +1505,6 @@
       buildDescription(data);
 
       /* FACTS */
-
       const deadline = formatDate(data.deadline);
 
       setText("factDeadlineVal", deadline || "Not specified");
@@ -1356,9 +1525,7 @@
       setText("factPostedVal", formatDate(data.created_at) || "—");
 
       /* IMAGE */
-
       const imageURL = safeURL(data.image_url);
-
       const image = $("opportunityImage");
       const backdrop = $("opportunityBackdrop");
       const heroBox = image.parentElement;
@@ -1376,7 +1543,6 @@
 
         backdrop.onload = () => backdrop.classList.add("loaded");
         backdrop.onerror = () => backdrop.classList.remove("loaded");
-
         backdrop.src = imageURL;
 
         image.onload = () => image.classList.add("loaded");
@@ -1388,14 +1554,11 @@
         };
 
         image.src = imageURL;
-
         hideGenericHero(imageURL, heroBox);
       }
 
       /* SIDEBAR DEADLINE */
-
       $("deadlineBox").classList.remove("expired");
-
       setText("sidebarDeadline", deadline || "Not specified");
 
       if (isClosed || deadlineInfo.cls === "is-closed") {
@@ -1407,28 +1570,20 @@
       }
 
       /* VERIFICATION */
-
       const verifiedDate = formatDate(data.verified_at);
 
       if (verifiedDate) {
         $("verifiedLabel").classList.add("visible");
-
         setText("verifiedDateText", verifiedDate);
-
         $("unverifiedNote").hidden = true;
-
         setText("quickVerification", "Checked on " + verifiedDate);
-
       } else {
         $("verifiedLabel").classList.remove("visible");
-
         $("unverifiedNote").hidden = false;
-
         setText("quickVerification", "Not yet independently checked");
       }
 
       /* APPLICATION LINK — SINGLE PRIMARY BUTTON */
-
       const applicationURL =
         safeURL(data.application_url) ||
         safeURL(data.source_url);
@@ -1436,20 +1591,17 @@
       setApply($("applyButton"), applicationURL, isClosed);
 
       /* ORIGINAL SOURCE */
-
       const sourceURL = safeURL(data.source_url);
 
       if (sourceURL && sourceURL !== applicationURL) {
         $("sourceLink").href = sourceURL;
         $("sourceLink").hidden = false;
-
       } else {
         $("sourceLink").hidden = true;
         $("sourceLink").removeAttribute("href");
       }
 
       /* CLOSED OPPORTUNITIES */
-
       $("closedNotice").hidden = !isClosed;
 
       if (isClosed) {
@@ -1465,7 +1617,6 @@
       }
 
       /* CATEGORY NAVIGATION */
-
       const back = $("backLink");
 
       if (back && data.category) {
@@ -1474,7 +1625,6 @@
       }
 
       /* SEO TITLE AND DESCRIPTION */
-
       document.title =
         `${data.title || "Opportunity Details"}${isClosed ? " (Closed)" : ""} | Naija Opportunity Hub`;
 
@@ -1496,13 +1646,11 @@
       }
 
       /* SHOW CONTENT */
-
       loadingState.hidden = true;
       errorState.hidden = true;
       detailsContent.hidden = false;
 
       updateBookmarkButton();
-
       loadMoreLike(data);
 
       window.NOH_PAGE_READY = true;
@@ -1517,7 +1665,6 @@
     }
 
     /* APPLICATION CLICK ANALYTICS */
-
     $("applyButton").addEventListener("click", () => {
       if (
         window.NOH_TRACK &&
@@ -1532,7 +1679,6 @@
     });
 
     /* SHARE OPPORTUNITY */
-
     $("shareButton").addEventListener("click", async () => {
       const shareData = {
         title: document.title,
@@ -1543,7 +1689,6 @@
       try {
         if (navigator.share) {
           await navigator.share(shareData);
-
         } else if (navigator.clipboard) {
           await navigator.clipboard.writeText(window.location.href);
 
@@ -1552,14 +1697,12 @@
           setTimeout(() => {
             $("shareButton").textContent = "Share this opportunity";
           }, 2200);
-
         } else {
           window.prompt(
             "Copy this opportunity link:",
             window.location.href
           );
         }
-
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error("Share error:", error);
@@ -1568,12 +1711,8 @@
     });
 
     /* INITIALISE */
-
     $("currentYear").textContent = new Date().getFullYear();
-
     loadOpportunity();
-
   </script>
-
 </body>
 </html>
