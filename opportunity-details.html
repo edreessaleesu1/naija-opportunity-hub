@@ -5,11 +5,11 @@
   <script src="/noh-canonical.js"></script>
   <meta charset="UTF-8">
   <meta name="google-adsense-account" content="ca-pub-6140977755982286">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore verified scholarships, jobs, internships, grants, fellowships and training opportunities on Naija Opportunity Hub.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore verified opportunities on Naija Opportunity Hub.">
   <meta name="theme-color" content="#fbfaf6">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/png" href="/naija-opportunity-hub-logo.png">
+  <link rel="icon" href="/naija-opportunity-hub-logo.png">
   <title>Opportunity Details | Naija Opportunity Hub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,595 +23,670 @@
       --brand-dark: #064b32;
       --gold: #c49a43;
       --text: #35433b;
-      --muted: #778078;
-      --rule: #e6e5dc;
+      --muted: #78827b;
+      --rule: #e8e9e2;
       --paper: #fbfaf6;
       --white: #fff;
       --danger: #a63232;
       --amber: #946514;
-      --content: 1160px;
+      --content: 1120px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-    html { scroll-behaviour: smooth; background: var(--paper); }
+
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: Inter, Arial, sans-serif;
       color: var(--text);
       background: var(--paper);
-      line-height: 1.7;
+      font-size: 14px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; }
-    .wrap { width: min(var(--content), calc(100% - 48px)); margin: auto; }
+    .wrap { width: min(var(--content), calc(100% - 40px)); margin: auto; }
 
     /* Header */
+
     .details-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(251,250,246,.96);
+      z-index: 50;
+      background: rgba(251,250,246,.97);
       border-bottom: 1px solid var(--rule);
       backdrop-filter: blur(12px);
     }
+
     .header-inner {
-      min-height: 70px;
+      min-height: 65px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand img { width: 39px; height: 39px; object-fit: contain; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand img { width: 36px; height: 36px; object-fit: contain; }
+
     .brand-name {
-      display: block;
       color: var(--ink);
-      font-size: .98rem;
+      font-size: .94rem;
       font-weight: 800;
       letter-spacing: -.035em;
       white-space: nowrap;
     }
-    .brand-tagline { display: none; }
-    .site-nav { display: flex; align-items: center; gap: 27px; }
-    .site-nav a, .back-link {
-      color: var(--text);
-      font-size: .84rem;
+
+    .site-nav { display: flex; align-items: center; gap: 23px; }
+
+    .site-nav a {
+      font-size: .8rem;
       font-weight: 600;
-      white-space: nowrap;
-      transition: color .2s ease;
+      color: var(--text);
     }
-    .site-nav a:hover, .back-link:hover { color: var(--brand); }
+
+    .site-nav a:hover { color: var(--brand); }
 
     /* Breadcrumb */
+
     .breadcrumb {
-      padding: 25px 0 21px;
+      padding: 19px 0 17px;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .76rem;
     }
+
     .breadcrumb a { color: var(--brand); font-weight: 600; }
-    .breadcrumb a:hover { text-decoration: underline; }
     .breadcrumb span { color: var(--ink); font-weight: 600; }
 
     /* Main layout */
+
     .details-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 265px;
-      gap: 68px;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 44px;
       align-items: start;
-      padding: 5px 0 90px;
+      padding: 5px 0 65px;
     }
+
     .main-column { min-width: 0; }
 
     /* Opportunity heading */
-    .opportunity-hero {
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      overflow: visible;
-    }
-    .hero-content { padding: 5px 0 0; }
+
+    .opportunity-hero { min-width: 0; }
+
     .category-badge {
       display: inline-block;
-      margin-bottom: 15px;
+      margin-bottom: 9px;
       color: var(--brand);
-      font-size: .72rem;
+      font-size: .69rem;
       font-weight: 800;
-      letter-spacing: .12em;
+      letter-spacing: .1em;
       text-transform: uppercase;
     }
+
     .category-badge::before {
       content: "";
       display: inline-block;
-      width: 19px;
+      width: 16px;
       height: 2px;
-      margin: 0 9px 4px 0;
+      margin: 0 7px 3px 0;
       background: var(--gold);
     }
+
     .opportunity-title {
-      max-width: 850px;
       color: var(--ink);
-      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
       font-weight: 800;
-      line-height: 1.17;
-      letter-spacing: -.055em;
+      line-height: 1.2;
+      letter-spacing: -.05em;
       overflow-wrap: anywhere;
     }
+
     .organisation {
-      margin-top: 13px;
+      margin-top: 9px;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: .88rem;
       font-weight: 500;
     }
-    .chip-row { margin-top: 15px; }
+
+    .chip-row { margin-top: 12px; }
+
     .verified, .unverified {
       display: none;
       align-items: center;
       gap: 7px;
-      font-size: .78rem;
+      font-size: .74rem;
       font-weight: 600;
     }
+
     .verified { color: var(--brand); }
     .verified.visible { display: inline-flex; }
+
     .verified::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--brand);
     }
+
     .unverified { color: var(--amber); }
     .unverified:not([hidden]) { display: inline-flex; flex-wrap: wrap; }
-    .unverified::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #c98a00;
-    }
-    .verified a, .unverified a {
-      color: inherit;
-      font-weight: 700;
+
+    .unverified a {
       text-decoration: underline;
-      text-underline-offset: 3px;
+      font-weight: 700;
     }
+
     .closed-notice {
-      margin-top: 22px;
-      padding: 12px 0;
+      margin-top: 17px;
+      padding: 11px 13px;
+      background: #fff2ef;
+      border: 1px solid #efd4ce;
+      border-radius: 6px;
       color: var(--danger);
-      border-top: 1px solid #e8c9c5;
-      border-bottom: 1px solid #e8c9c5;
-      font-size: .86rem;
+      font-size: .8rem;
     }
+
     .closed-notice a {
       color: var(--brand);
       font-weight: 700;
       text-decoration: underline;
     }
 
-    /* Opportunity facts */
+    /* Facts */
+
     .facts {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: 30px 0 0;
-      padding: 19px 0;
+      margin-top: 23px;
+      padding: 15px 0;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      background: transparent;
     }
+
     .fact {
       min-width: 0;
-      padding: 0 15px;
+      padding: 0 12px;
       border-right: 1px solid var(--rule);
     }
+
     .fact:first-child { padding-left: 0; }
     .fact:last-child { border-right: 0; }
+
     .fact span {
       display: block;
       color: var(--muted);
-      font-size: .67rem;
+      font-size: .64rem;
       font-weight: 700;
-      letter-spacing: .09em;
+      letter-spacing: .07em;
       text-transform: uppercase;
     }
+
     .fact strong {
       display: block;
-      margin-top: 5px;
+      margin-top: 4px;
       color: var(--ink);
-      font-size: .86rem;
-      font-weight: 700;
-      line-height: 1.45;
+      font-size: .8rem;
+      line-height: 1.4;
       overflow-wrap: anywhere;
     }
+
     .fact em {
       display: block;
-      margin-top: 3px;
+      margin-top: 2px;
       color: var(--muted);
-      font-size: .72rem;
+      font-size: .69rem;
       font-style: normal;
-      font-weight: 500;
     }
+
     .fact.soon em { color: var(--amber); }
     .fact.closed em { color: var(--danger); }
 
-    /* Opportunity image */
+    /* Image */
+
     .hero-image {
       display: none;
-      margin-top: 25px;
+      margin-top: 20px;
+      overflow: hidden;
       background: #f0efe8;
+      border-radius: 7px;
     }
+
     .hero-image:has(img.loaded) { display: block; }
     .hero-image.no-image { display: none !important; }
+
     .hero-image img {
       display: none;
       width: 100%;
-      max-height: 440px;
+      max-height: 350px;
       object-fit: contain;
-      margin: 0 auto;
+      margin: auto;
     }
+
     .hero-image img.loaded { display: block; }
     .hero-image img.hero-backdrop { display: none !important; }
 
     /* Description */
+
     .info-card {
-      margin-top: 40px;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
+      margin-top: 27px;
+      padding: 21px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
     }
-    .info-card h2 {
-      margin-bottom: 23px;
-      padding-bottom: 13px;
+
+    .info-card > h2 {
+      margin-bottom: 17px;
       color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: -.035em;
+      letter-spacing: -.025em;
     }
+
     .plain {
       color: var(--text);
-      font-size: .96rem;
-      line-height: 1.9;
+      font-size: .87rem;
+      line-height: 1.72;
       overflow-wrap: anywhere;
     }
+
     .plain h3 {
-      margin: 31px 0 9px;
+      margin: 21px 0 7px;
+      padding-bottom: 6px;
       color: var(--ink);
-      font-size: 1.03rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: .88rem;
       font-weight: 800;
       line-height: 1.4;
-      letter-spacing: -.02em;
     }
+
     .plain h3:first-child { margin-top: 0; }
+
     .plain p {
-      margin: 0 0 17px;
-      color: var(--text);
-      font-size: .96rem;
-      line-height: 1.9;
+      margin: 0 0 10px;
+      font-size: .87rem;
+      line-height: 1.72;
     }
+
     .plain ul, .plain ol {
-      margin: 5px 0 20px;
-      padding-left: 1.5rem;
+      margin: 5px 0 13px;
+      padding-left: 19px;
     }
-    .plain li { padding: 3px 0 3px 5px; line-height: 1.8; }
+
+    .plain li {
+      padding: 2px 0 2px 3px;
+      line-height: 1.65;
+    }
+
     .plain li::marker { color: var(--brand); }
     .plain strong { color: var(--ink); font-weight: 700; }
 
-    /* Application action */
     .description-application {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      display: flex;
       align-items: center;
-      gap: 24px;
-      margin-top: 38px;
-      padding: 23px 0;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 23px;
+      padding-top: 17px;
       border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      background: transparent;
-    }
-    .application-copy h3 {
-      margin: 0 0 4px;
-      color: var(--ink);
-      font-size: 1rem;
-      font-weight: 800;
-    }
-    .application-copy p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .83rem;
-      line-height: 1.65;
-    }
-    .apply-button, .secondary-button {
-      display: inline-flex;
-      min-height: 45px;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 19px;
-      border: 1px solid var(--brand);
-      border-radius: 3px;
-      font-size: .83rem;
-      font-weight: 700;
-      text-align: center;
-      transition: background .2s ease, border-color .2s ease, color .2s ease;
-    }
-    .apply-button {
-      color: #fff;
-      background: var(--brand);
-      white-space: nowrap;
-    }
-    .apply-button:hover {
-      color: #fff;
-      background: var(--brand-dark);
-      border-color: var(--brand-dark);
-    }
-    .apply-button.disabled {
-      color: #fff;
-      background: #89938d;
-      border-color: #89938d;
-      cursor: not-allowed;
-      pointer-events: none;
     }
 
-    /* Sidebar — deliberately unboxed */
+    .application-copy { min-width: 0; }
+
+    .application-copy h3 {
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .application-copy p {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.55;
+    }
+
+    /* Buttons */
+
+    .apply-button, .secondary-button {
+      display: inline-flex;
+      min-height: 41px;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border: 1px solid var(--brand);
+      border-radius: 5px;
+      font-size: .76rem;
+      font-weight: 700;
+      text-align: center;
+      transition: .2s ease;
+    }
+
+    .apply-button {
+      flex-shrink: 0;
+      color: white;
+      background: var(--brand);
+    }
+
+    .apply-button:hover {
+      color: white;
+      background: var(--brand-dark);
+    }
+
+    .apply-button.disabled {
+      color: white;
+      background: #89938d;
+      border-color: #89938d;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* Sidebar */
+
     .sidebar {
       position: sticky;
-      top: 94px;
-      display: block;
-      padding-top: 6px;
+      top: 86px;
+      display: grid;
+      gap: 16px;
     }
+
     .action-card, .quick-info {
-      padding: 0;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
+      padding: 17px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
     }
+
     .action-card h2, .quick-info h3 {
-      margin-bottom: 17px;
-      padding-bottom: 12px;
+      margin-bottom: 13px;
       color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      font-size: .96rem;
+      font-size: .91rem;
       font-weight: 800;
-      letter-spacing: -.02em;
     }
-    .deadline-box { margin-bottom: 18px; }
+
+    .deadline-box {
+      margin-bottom: 13px;
+      padding: 11px;
+      background: #f7f8f4;
+      border-radius: 5px;
+    }
+
     .deadline-box span {
       display: block;
-      margin-bottom: 4px;
       color: var(--muted);
-      font-size: .67rem;
+      font-size: .65rem;
       font-weight: 700;
-      letter-spacing: .09em;
       text-transform: uppercase;
     }
+
     .deadline-box strong {
+      display: block;
+      margin-top: 3px;
       color: var(--ink);
-      font-size: 1rem;
-      font-weight: 800;
+      font-size: .88rem;
     }
+
     .deadline-box.expired strong { color: var(--danger); }
+
     .secondary-button {
       display: flex;
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
       color: var(--brand);
-      background: transparent;
-      border-color: #c8d3ca;
+      background: white;
+      border-color: #d5dfd6;
     }
+
     .secondary-button:hover {
-      color: var(--brand-dark);
-      background: #f0f4ed;
+      background: #f1f6f1;
       border-color: var(--brand);
     }
+
     .bookmark-button.is-saved {
-      color: #fff;
+      color: white;
       background: var(--brand);
       border-color: var(--brand);
     }
-    .bookmark-button:disabled { opacity: .6; cursor: not-allowed; }
+
+    .bookmark-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     .source-link {
       display: block;
-      margin-top: 15px;
+      margin-top: 12px;
       color: var(--brand);
-      font-size: .81rem;
+      font-size: .73rem;
       font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+    #reportLink { color: var(--muted); font-weight: 500; }
+
+    .quick-info p {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: .75rem;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
-    .source-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-    #reportLink { color: var(--muted); font-weight: 500; }
-    .quick-info { margin-top: 35px; }
-    .quick-info p {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--rule);
-      color: var(--text);
-      font-size: .82rem;
-      overflow-wrap: anywhere;
-    }
+
     .quick-info p:last-child { border-bottom: 0; }
+
     .quick-info strong {
+      display: block;
+      margin-bottom: 2px;
       color: var(--muted);
-      font-size: .66rem;
-      font-weight: 700;
+      font-size: .64rem;
       text-transform: uppercase;
-      letter-spacing: .08em;
+      letter-spacing: .05em;
     }
 
     /* Related opportunities */
-    .more-like { margin-top: 48px; }
+
+    .more-like { margin-top: 26px; }
+
     .more-like h2 {
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 12px;
       color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: -.035em;
     }
-    .more-all {
-      display: inline-block;
-      margin-top: 17px;
-      color: var(--brand);
-      font-size: .84rem;
-      font-weight: 700;
-    }
-    .more-all:hover { text-decoration: underline; }
-    .nlist { display: grid; grid-template-columns: 1fr; }
+
     .nrow {
-      min-width: 0;
-      padding: 17px 0;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--rule);
-      border-radius: 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
     }
-    .nrow:first-child { border-top: 1px solid var(--rule); }
+
     .ncat {
       display: block;
-      margin-bottom: 5px;
       color: var(--brand);
-      font-size: .66rem;
+      font-size: .64rem;
       font-weight: 800;
-      letter-spacing: .09em;
       text-transform: uppercase;
     }
-    .ntitle { margin: 0; font-size: .94rem; line-height: 1.5; font-weight: 700; }
-    .ntitle a { color: var(--ink); }
-    .ntitle a:hover { color: var(--brand); text-decoration: underline; }
-    .norg {
+
+    .ntitle { font-size: .84rem; line-height: 1.5; }
+    .ntitle a { color: var(--ink); font-weight: 700; }
+    .ntitle a:hover { color: var(--brand); }
+
+    .norg, .nmeta {
       margin-top: 3px;
       color: var(--muted);
-      font-size: .78rem;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      font-size: .72rem;
     }
-    .nmeta {
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: .75rem;
-      font-weight: 600;
-    }
+
     .nmeta.is-soon { color: var(--amber); }
     .nmeta.is-closed { color: var(--danger); }
 
-    /* Loading and error */
+    .more-all {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--brand);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    /* Loading and errors */
+
     .status-panel {
-      margin: 25px auto 80px;
-      padding: 55px 20px;
-      background: transparent;
-      border: 0;
+      margin: 25px auto 65px;
+      padding: 45px 15px;
+      text-align: center;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
-      text-align: center;
     }
+
     .status-panel h2 {
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       color: var(--ink);
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.05rem;
     }
-    .status-panel p { color: var(--muted); font-size: .88rem; }
+
+    .status-panel p { color: var(--muted); font-size: .82rem; }
     .status-panel.error h2 { color: var(--danger); }
-    .status-panel .apply-button { margin-top: 20px; }
+
+    .status-panel .apply-button { margin-top: 15px; }
+
     .spinner {
-      width: 30px;
-      height: 30px;
-      margin: 0 auto 16px;
+      width: 27px;
+      height: 27px;
+      margin: 0 auto 13px;
       border: 3px solid #e2e9e2;
       border-top-color: var(--brand);
       border-radius: 50%;
       animation: spin .8s linear infinite;
     }
+
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Footer */
+
     .details-footer {
       color: rgba(255,255,255,.72);
       background: #10251b;
-      font-size: .82rem;
-      text-align: left;
+      font-size: .78rem;
     }
+
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 40px;
-      padding: 49px 0 36px;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 30px;
+      padding: 37px 0 27px;
     }
+
     .footer-brand strong {
       display: block;
-      margin-bottom: 10px;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
+      margin-bottom: 8px;
+      color: white;
+      font-size: .95rem;
     }
-    .footer-brand p { max-width: 340px; line-height: 1.8; }
+
+    .footer-brand p { max-width: 320px; line-height: 1.7; }
+
     .details-footer h4 {
-      margin-bottom: 14px;
-      color: #fff;
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: .1em;
+      margin-bottom: 10px;
+      color: white;
+      font-size: .68rem;
       text-transform: uppercase;
     }
+
     .details-footer ul { list-style: none; }
-    .details-footer li { margin-bottom: 9px; }
-    .details-footer a:hover { color: #fff; text-decoration: underline; }
+    .details-footer li { margin-bottom: 7px; }
+    .details-footer a:hover { color: white; text-decoration: underline; }
+
     .footer-base {
-      padding: 18px 0 25px;
+      padding: 15px 0 20px;
       border-top: 1px solid rgba(255,255,255,.13);
-      font-size: .76rem;
-      line-height: 1.8;
+      font-size: .72rem;
+      line-height: 1.7;
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
-      .details-layout { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+
+    @media (max-width: 850px) {
+      .details-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
       .sidebar {
         position: static;
-        display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 35px;
-        padding-top: 28px;
-        border-top: 1px solid var(--rule);
       }
-      .quick-info { margin-top: 0; }
+
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 640px) {
-      .wrap { width: calc(100% - 34px); }
-      .header-inner { min-height: 61px; gap: 10px; }
-      .brand img { width: 33px; height: 33px; }
-      .brand-name { font-size: .84rem; }
-      .site-nav { gap: 14px; }
-      .site-nav a { font-size: .76rem; }
+
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 30px); }
+
+      .header-inner { min-height: 58px; gap: 8px; }
+      .brand img { width: 31px; height: 31px; }
+      .brand-name { font-size: .77rem; }
+
+      .site-nav { gap: 12px; }
+      .site-nav a { font-size: .69rem; }
       .site-nav .nav-extra { display: none; }
-      .breadcrumb { padding: 20px 0 17px; }
-      .details-layout { padding-bottom: 55px; }
-      .opportunity-title { font-size: clamp(1.7rem, 8vw, 2.25rem); }
-      .facts { grid-template-columns: 1fr 1fr; row-gap: 17px; }
-      .fact { padding: 0 12px; }
-      .fact:first-child { padding-left: 0; }
+
+      .breadcrumb { padding: 15px 0; }
+
+      .details-layout { padding-bottom: 40px; }
+
+      .opportunity-title {
+        font-size: clamp(1.65rem, 7vw, 2.1rem);
+      }
+
+      .facts {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 12px;
+      }
+
       .fact:nth-child(2) { border-right: 0; }
       .fact:nth-child(3) { padding-left: 0; }
       .fact:nth-child(4) { border-right: 0; }
-      .description-application { grid-template-columns: 1fr; gap: 15px; }
-      .apply-button { width: 100%; }
-      .sidebar { grid-template-columns: 1fr; gap: 32px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 37px 0 28px; }
+
+      .info-card { padding: 16px; margin-top: 20px; }
+      .plain { font-size: .84rem; }
+      .plain p { font-size: .84rem; }
+
+      .description-application {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .description-application .apply-button { width: 100%; }
+
+      .sidebar { grid-template-columns: 1fr; }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 15px;
+      }
+
       .footer-brand { grid-column: 1 / -1; }
     }
-    @media (max-width: 380px) {
-      .brand-name { font-size: .76rem; }
-      .site-nav { gap: 10px; }
-      .site-nav a { font-size: .7rem; }
+
+    @media (max-width: 360px) {
+      .brand-name { font-size: .71rem; }
+      .site-nav { gap: 8px; }
+      .site-nav a { font-size: .65rem; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-brand { grid-column: auto; }
     }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
@@ -626,1093 +701,1144 @@
 
 <body>
 
-  <header class="details-header">
-    <div class="wrap header-inner">
-      <a href="/" class="brand">
-        <img src="/naija-opportunity-hub-logo.png" alt="Naija Opportunity Hub logo" onerror="this.style.display='none'">
-        <span>
-          <span class="brand-name">Naija Opportunity Hub</span>
-          <span class="brand-tagline">Verified opportunities</span>
-        </span>
-      </a>
+<header class="details-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand">
+      <img src="/naija-opportunity-hub-logo.png" alt="Naija Opportunity Hub logo" onerror="this.style.display='none'">
+      <span class="brand-name">Naija Opportunity Hub</span>
+    </a>
 
-      <nav class="site-nav" aria-label="Main">
-        <a href="/category" id="backLink">All opportunities</a>
-        <a href="/career-kit">Career Kit</a>
-        <a href="/guides" class="nav-extra">Guides</a>
-        <a href="/how-we-verify" class="nav-extra">How we verify</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> &nbsp;/&nbsp;
-      <a href="/category">Opportunities</a> &nbsp;/&nbsp;
-      <span>Details</span>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/category" id="backLink">Opportunities</a>
+      <a href="/career-kit">Career Kit</a>
+      <a href="/guides" class="nav-extra">Guides</a>
+      <a href="/how-we-verify" class="nav-extra">Verification</a>
     </nav>
+  </div>
+</header>
 
-    <section id="loadingState" class="status-panel">
-      <div class="spinner"></div>
-      <h2>Loading opportunity</h2>
-      <p>Please wait while we retrieve the details.</p>
-    </section>
+<main class="wrap">
 
-    <section id="errorState" class="status-panel error" hidden>
-      <h2 id="errorTitle">Opportunity unavailable</h2>
-      <p id="errorMessage">We could not retrieve this opportunity.</p>
-      <a href="/category" class="apply-button">Browse opportunities</a>
-    </section>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> /
+    <a href="/category">Opportunities</a> /
+    <span>Details</span>
+  </nav>
 
-    <div id="detailsContent" class="details-layout" hidden>
-      <div class="main-column">
-        <article class="opportunity-hero">
-          <div class="hero-content">
-            <span id="opportunityCategory" class="category-badge">Opportunity</span>
-            <h1 id="opportunityTitle" class="opportunity-title">Opportunity title</h1>
-            <p id="opportunityOrganisation" class="organisation"></p>
+  <section id="loadingState" class="status-panel">
+    <div class="spinner"></div>
+    <h2>Loading opportunity</h2>
+    <p>Please wait while we retrieve the details.</p>
+  </section>
 
-            <div class="chip-row">
-              <span id="verifiedLabel" class="verified">Verified on <span id="verifiedDateText"></span></span>
-              <span id="unverifiedNote" class="unverified" hidden>
-                Not yet independently checked. Confirm details with the official source.
-                <a href="/how-we-verify">Our verification process</a>
-              </span>
-            </div>
+  <section id="errorState" class="status-panel error" hidden>
+    <h2 id="errorTitle">Opportunity unavailable</h2>
+    <p id="errorMessage">We could not retrieve this opportunity.</p>
+    <a href="/category" class="apply-button">Browse opportunities</a>
+  </section>
 
-            <p id="closedNotice" class="closed-notice" role="status" hidden>
-              Applications for this opportunity are closed. The listing is kept for reference.
-              <a id="closedMore" href="/category">View open opportunities</a>
-            </p>
+  <div id="detailsContent" class="details-layout" hidden>
 
-            <div class="facts" id="facts">
-              <div class="fact" id="factDeadline">
-                <span>Deadline</span>
-                <strong id="factDeadlineVal">Not specified</strong>
-                <em id="factCountdown"></em>
-              </div>
-              <div class="fact" id="factLocation">
-                <span>Location</span>
-                <strong id="factLocationVal">Not specified</strong>
-              </div>
-              <div class="fact">
-                <span>Category</span>
-                <strong id="factCategoryVal">—</strong>
-              </div>
-              <div class="fact" id="factPosted">
-                <span>Published</span>
-                <strong id="factPostedVal">—</strong>
-              </div>
-            </div>
-          </div>
+    <div class="main-column">
 
-          <div class="hero-image">
-            <img id="opportunityBackdrop" class="hero-backdrop" alt="" aria-hidden="true">
-            <img id="opportunityImage" alt="Opportunity image">
-          </div>
-        </article>
+      <article class="opportunity-hero">
 
-        <section class="info-card">
-          <h2>Description</h2>
-          <div class="plain" id="opportunityDescription">
-            <p>Opportunity description will appear here.</p>
-          </div>
+        <span id="opportunityCategory" class="category-badge">Opportunity</span>
 
-          <div class="description-application" id="descriptionApplication">
-            <div class="application-copy">
-              <h3>Ready to apply?</h3>
-              <p>Applications are submitted directly to the organisation on its official website. Review the eligibility requirements before you apply.</p>
-            </div>
-            <a id="applyButton" class="apply-button js-apply disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Application link unavailable</a>
-          </div>
-        </section>
+        <h1 id="opportunityTitle" class="opportunity-title">
+          Opportunity title
+        </h1>
 
-        <div class="noh-ad" data-ad-slot="" hidden></div>
+        <p id="opportunityOrganisation" class="organisation"></p>
 
-        <section class="more-like" id="moreLike" hidden>
-          <h2>Related opportunities</h2>
-          <div class="nlist" id="moreList"></div>
-          <a class="more-all" id="moreAll" href="/category">View all opportunities</a>
-        </section>
-      </div>
+        <div class="chip-row">
+          <span id="verifiedLabel" class="verified">
+            Verified on <span id="verifiedDateText"></span>
+          </span>
 
-      <aside class="sidebar">
-        <section class="action-card">
-          <h2>Application</h2>
-          <div class="deadline-box" id="deadlineBox">
+          <span id="unverifiedNote" class="unverified" hidden>
+            Not yet independently checked.
+            <a href="/how-we-verify">Our verification process</a>
+          </span>
+        </div>
+
+        <p id="closedNotice" class="closed-notice" role="status" hidden>
+          Applications for this opportunity are closed.
+          <a id="closedMore" href="/category">View open opportunities</a>
+        </p>
+
+        <div class="facts" id="facts">
+
+          <div class="fact" id="factDeadline">
             <span>Deadline</span>
-            <strong id="sidebarDeadline">Not specified</strong>
+            <strong id="factDeadlineVal">Not specified</strong>
+            <em id="factCountdown"></em>
           </div>
 
-          <button id="bookmarkButton" class="secondary-button bookmark-button" type="button" aria-pressed="false" disabled>Save opportunity</button>
-          <button id="shareButton" class="secondary-button" type="button">Share this opportunity</button>
+          <div class="fact" id="factLocation">
+            <span>Location</span>
+            <strong id="factLocationVal">Not specified</strong>
+          </div>
 
-          <a id="reportLink" class="source-link" href="/contact?subject=report">Report an issue with this listing</a>
-          <a id="sourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>View original source</a>
-        </section>
+          <div class="fact">
+            <span>Category</span>
+            <strong id="factCategoryVal">—</strong>
+          </div>
 
-        <section class="quick-info">
-          <h3>About this listing</h3>
-          <p><strong>Published by</strong>Naija Opportunity Hub</p>
-          <p><strong>Verification</strong><span id="quickVerification">Verification information unavailable</span></p>
-          <p><strong>Applications</strong>Submitted through the official organisation</p>
-        </section>
-      </aside>
+          <div class="fact" id="factPosted">
+            <span>Published</span>
+            <strong id="factPostedVal">—</strong>
+          </div>
+
+        </div>
+
+        <div class="hero-image">
+          <img id="opportunityBackdrop" class="hero-backdrop" alt="" aria-hidden="true">
+          <img id="opportunityImage" alt="Opportunity image">
+        </div>
+
+      </article>
+
+      <section class="info-card">
+
+        <h2>Opportunity overview</h2>
+
+        <div class="plain" id="opportunityDescription">
+          <p>Opportunity information will appear here.</p>
+        </div>
+
+        <div class="description-application" id="descriptionApplication">
+
+          <div class="application-copy">
+            <h3>Ready to apply?</h3>
+            <p>Review the requirements and apply through the official organisation.</p>
+          </div>
+
+          <a id="applyButton"
+             class="apply-button js-apply disabled"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-disabled="true">
+            Application link unavailable
+          </a>
+
+        </div>
+
+      </section>
+
+      <div class="noh-ad" data-ad-slot="" hidden></div>
+
+      <section class="more-like" id="moreLike" hidden>
+        <h2>Related opportunities</h2>
+        <div id="moreList"></div>
+        <a class="more-all" id="moreAll" href="/category">
+          View all opportunities
+        </a>
+      </section>
+
     </div>
-  </main>
 
-  <footer class="details-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <strong>Naija Opportunity Hub</strong>
-          <p>A directory of scholarships, jobs, internships, grants and fellowships for Nigerians, with each listing checked against the official source.</p>
+    <aside class="sidebar">
+
+      <section class="action-card">
+
+        <h2>Application information</h2>
+
+        <div class="deadline-box" id="deadlineBox">
+          <span>Application deadline</span>
+          <strong id="sidebarDeadline">Not specified</strong>
         </div>
-        <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="/category">Opportunities</a></li>
-            <li><a href="/career-kit">Career Kit</a></li>
-            <li><a href="/guides">Guides</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/how-we-verify">How we verify</a></li>
-            <li><a href="/application-assistance">Application help</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy">Privacy policy</a></li>
-            <li><a href="/terms">Terms of use</a></li>
-          </ul>
-        </div>
+
+        <button id="bookmarkButton"
+                class="secondary-button bookmark-button"
+                type="button"
+                aria-pressed="false"
+                disabled>
+          Save opportunity
+        </button>
+
+        <button id="shareButton"
+                class="secondary-button"
+                type="button">
+          Share opportunity
+        </button>
+
+        <a id="sourceLink"
+           class="source-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           hidden>
+          View original source
+        </a>
+
+        <a id="reportLink"
+           class="source-link"
+           href="/contact?subject=report">
+          Report an issue with this listing
+        </a>
+
+      </section>
+
+      <section class="quick-info">
+
+        <h3>About this listing</h3>
+
+        <p>
+          <strong>Published by</strong>
+          Naija Opportunity Hub
+        </p>
+
+        <p>
+          <strong>Verification</strong>
+          <span id="quickVerification">Verification information unavailable</span>
+        </p>
+
+        <p>
+          <strong>Application route</strong>
+          Official organisation website
+        </p>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</main>
+
+<footer class="details-footer">
+  <div class="wrap">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <strong>Naija Opportunity Hub</strong>
+        <p>
+          Discover verified scholarships, jobs, internships, grants,
+          fellowships and training opportunities.
+        </p>
       </div>
-      <div class="footer-base">
-        © <span id="currentYear"></span> Naija Opportunity Hub. Listings are provided for information. Always confirm requirements and deadlines on the official website before applying.
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/category">Opportunities</a></li>
+          <li><a href="/career-kit">Career Kit</a></li>
+          <li><a href="/guides">Guides</a></li>
+        </ul>
       </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/how-we-verify">How we verify</a></li>
+          <li><a href="/application-assistance">Application help</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+        </ul>
+      </div>
+
     </div>
-  </footer>
 
-  <!-- SHARED NOH SCRIPTS -->
-  <script src="/auth.js?v=37"></script>
-  <script defer src="/pwa.js"></script>
-  <script defer src="/noh-extras.js?v=1"></script>
-  <script defer src="/consent.js"></script>
+    <div class="footer-base">
+      © <span id="currentYear"></span> Naija Opportunity Hub.
+      Always confirm requirements and deadlines through the official source.
+    </div>
 
-  <script>
-    "use strict";
+  </div>
+</footer>
 
-    window.NOH_DEFER_PAGEVIEW = true;
+<!-- Shared NOH scripts -->
 
-    /* SUPABASE CONFIGURATION */
-    const SUPABASE_URL = "https://djxornmwvkauhkcuhgxc.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EDReCY3JcN4vMuypVfqcMQ_GcTEVuBq";
-    const TABLE_NAME = "opportunities";
-    const BOOKMARKS_KEY = "noh_bookmarks_v1";
+<script src="/auth.js?v=37"></script>
+<script defer src="/pwa.js"></script>
+<script defer src="/noh-extras.js?v=1"></script>
+<script defer src="/consent.js"></script>
 
-    const $ = id => document.getElementById(id);
-    const loadingState = $("loadingState");
-    const errorState = $("errorState");
-    const detailsContent = $("detailsContent");
-    const bookmarkButton = $("bookmarkButton");
+<script>
+"use strict";
 
-    let currentOpportunityId = null;
+window.NOH_DEFER_PAGEVIEW = true;
 
-    /* GENERAL HELPERS */
-    const setText = (id, value) => {
-      const element = $(id);
-      if (element) element.textContent = value || "";
-    };
+const SUPABASE_URL =
+  "https://djxornmwvkauhkcuhgxc.supabase.co";
 
-    const NR_ICON = {
-      scholarship: "🎓",
-      job: "💼",
-      internship: "💻",
-      fellowship: "👥",
-      grant: "💰",
-      training: "🧑‍🏫",
-      volunteering: "💖",
-      other: "📋"
-    };
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_EDReCY3JcN4vMuypVfqcMQ_GcTEVuBq";
 
-    function nrKey(category) {
-      const key = String(category || "")
-        .toLowerCase()
-        .trim()
-        .replace(/s$/, "");
+const TABLE_NAME = "opportunities";
+const BOOKMARKS_KEY = "noh_bookmarks_v1";
 
-      return NR_ICON[key] ? key : "other";
-    }
+const $ = id => document.getElementById(id);
 
-    function nrEsc(value) {
-      return String(value == null ? "" : value).replace(
-        /[&<>"']/g,
-        char => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        })[char]
+const loadingState = $("loadingState");
+const errorState = $("errorState");
+const detailsContent = $("detailsContent");
+const bookmarkButton = $("bookmarkButton");
+
+let currentOpportunityId = null;
+
+const setText = (id, value) => {
+  const element = $(id);
+  if (element) element.textContent = value || "";
+};
+
+/* Dates */
+
+function parseDate(value) {
+  if (!value) return null;
+
+  const raw = String(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+
+  const date = match
+    ? new Date(+match[1], +match[2] - 1, +match[3])
+    : new Date(raw);
+
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatDate(value) {
+  const date = parseDate(value);
+  if (!date) return "";
+
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(date);
+}
+
+function nrDeadline(value) {
+  if (!value) return { text: "Not specified", cls: "" };
+
+  const date = parseDate(value);
+  if (!date) return { text: "Not specified", cls: "" };
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const days = Math.round((date - today) / 86400000);
+
+  if (days < 0) return { text: "Deadline passed", cls: "is-closed" };
+  if (days === 0) return { text: "Closes today", cls: "is-soon" };
+  if (days === 1) return { text: "Closes tomorrow", cls: "is-soon" };
+
+  if (days <= 7) {
+    return { text: "Closes in " + days + " days", cls: "is-soon" };
+  }
+
+  return {
+    text: "Closes " + date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }),
+    cls: ""
+  };
+}
+
+/* Safe URLs */
+
+function safeURL(value) {
+  if (!value) return "";
+
+  try {
+    const url = new URL(String(value).trim());
+
+    if (!["https:", "http:"].includes(url.protocol)) return "";
+
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+/* Safe HTML escaping for related listings */
+
+function nrEsc(value) {
+  return String(value == null ? "" : value).replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+}
+
+/* Related opportunities */
+
+function nrRow(item) {
+  const url =
+    "/opportunity-details?id=" + encodeURIComponent(item.id);
+
+  const deadline = nrDeadline(item.deadline);
+
+  return `
+    <article class="nrow">
+      <span class="ncat">${nrEsc(item.category || "Opportunity")}</span>
+      <h3 class="ntitle">
+        <a href="${nrEsc(url)}">${nrEsc(item.title || "Opportunity")}</a>
+      </h3>
+      <div class="norg">${nrEsc(item.organization || "")}</div>
+      <div class="nmeta ${deadline.cls}">${nrEsc(deadline.text)}</div>
+    </article>
+  `;
+}
+
+async function loadMoreLike(data) {
+  try {
+    const query = new URLSearchParams({
+      select: "id,title,organization,category,deadline",
+      status: "eq.published",
+      id: "neq." + data.id,
+      category: "eq." + (data.category || "Other"),
+      order: "created_at.desc",
+      limit: "12"
+    });
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
+      {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Accept: "application/json"
+        }
+      }
+    );
+
+    if (!response.ok) return;
+
+    const rows = await response.json();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const open = rows.filter(item => {
+      if (!item.deadline) return true;
+      const date = parseDate(item.deadline);
+      return date && date >= today;
+    }).slice(0, 4);
+
+    if (!open.length) return;
+
+    $("moreList").innerHTML = open.map(nrRow).join("");
+
+    const category = data.category || "";
+
+    $("moreAll").href =
+      "/category" +
+      (category ? "?c=" + encodeURIComponent(category) : "");
+
+    $("moreAll").textContent =
+      "View all " +
+      (category ? category.toLowerCase() : "opportunities");
+
+    $("moreLike").hidden = false;
+
+  } catch (error) {
+    console.error("Related opportunities unavailable:", error);
+  }
+}
+
+/* Error handling */
+
+function showError(message, title = "Opportunity unavailable") {
+  loadingState.hidden = true;
+  detailsContent.hidden = true;
+  errorState.hidden = false;
+
+  setText("errorTitle", title);
+  setText("errorMessage", message);
+
+  window.NOH_PAGE_READY = true;
+
+  if (window.NOH_PAGEVIEW) window.NOH_PAGEVIEW();
+}
+
+/* Bookmark integration */
+
+function updateBookmarkButton() {
+  if (!bookmarkButton || !currentOpportunityId) return;
+
+  const api = window.NOH_BOOKMARKS;
+
+  if (
+    !api ||
+    typeof api.isSaved !== "function" ||
+    typeof api.add !== "function" ||
+    typeof api.remove !== "function"
+  ) {
+    bookmarkButton.disabled = true;
+    bookmarkButton.textContent = "Saving is unavailable";
+    return;
+  }
+
+  try {
+    const saved = api.isSaved(currentOpportunityId);
+
+    bookmarkButton.disabled = false;
+    bookmarkButton.classList.toggle("is-saved", saved);
+    bookmarkButton.setAttribute("aria-pressed", String(saved));
+
+    bookmarkButton.textContent = saved
+      ? "Saved to your list"
+      : "Save opportunity";
+
+  } catch (error) {
+    console.error("Bookmark status error:", error);
+    bookmarkButton.disabled = true;
+    bookmarkButton.textContent = "Saved status unavailable";
+  }
+}
+
+function initialiseBookmarkButton(id) {
+  currentOpportunityId = String(id || "");
+  updateBookmarkButton();
+}
+
+async function isSignedIn() {
+  try {
+    const client = window.NOH_SUPABASE_CLIENT;
+    if (!client) return false;
+
+    const { data } = await client.auth.getSession();
+    return Boolean(data?.session?.user);
+  } catch {
+    return false;
+  }
+}
+
+bookmarkButton.addEventListener("click", async () => {
+  if (!currentOpportunityId) return;
+
+  if (!(await isSignedIn())) {
+    bookmarkButton.textContent = "Sign in to save this opportunity";
+    bookmarkButton.disabled = true;
+
+    setTimeout(() => {
+      window.location.assign(
+        "/auth.html?mode=login&redirect=" +
+        encodeURIComponent(
+          window.location.pathname + window.location.search
+        )
       );
+    }, 1200);
+
+    return;
+  }
+
+  const api = window.NOH_BOOKMARKS;
+
+  if (
+    !api ||
+    typeof api.isSaved !== "function" ||
+    typeof api.add !== "function" ||
+    typeof api.remove !== "function"
+  ) {
+    bookmarkButton.disabled = true;
+    bookmarkButton.textContent = "Bookmark service unavailable";
+    return;
+  }
+
+  try {
+    if (api.isSaved(currentOpportunityId)) {
+      api.remove(currentOpportunityId);
+    } else {
+      api.add(currentOpportunityId);
     }
 
-    function nrDeadline(value) {
-      if (!value) return { text: "Ongoing", cls: "" };
+    updateBookmarkButton();
 
-      const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
-      const date = match
-        ? new Date(+match[1], +match[2] - 1, +match[3])
-        : new Date(value);
+  } catch (error) {
+    console.error("Bookmark update error:", error);
+    alert("We could not update your saved opportunities. Please try again.");
+  }
+});
 
-      if (isNaN(date)) return { text: "Ongoing", cls: "" };
+window.addEventListener("noh:bookmarks-updated", updateBookmarkButton);
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+window.addEventListener("storage", event => {
+  if (event.key === BOOKMARKS_KEY) updateBookmarkButton();
+});
 
-      const days = Math.round((date - today) / 864e5);
+/* Description formatting */
 
-      if (days < 0) return { text: "Closed", cls: "is-closed" };
-      if (days === 0) return { text: "Closes today", cls: "is-soon" };
-      if (days === 1) return { text: "Closes tomorrow", cls: "is-soon" };
+function buildDescription(data) {
+  const box = $("opportunityDescription");
+  box.replaceChildren();
 
-      if (days <= 7) {
-        return { text: "Closes in " + days + " days", cls: "is-soon" };
-      }
+  const description = String(data.description || "").trim();
+  const eligibility = String(data.eligibility || "").trim();
 
-      return {
-        text: "Closes " + date.toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "short",
-          year: "numeric"
-        }),
-        cls: ""
-      };
+  const headingPattern =
+    /^(about (the )?opportunity|programme overview|program overview|opportunity overview|benefits( of the opportunity)?|eligibility( requirements| criteria)?|who can apply|required qualifications|available (fields|courses|categories)|fields of study|areas of focus|required documents|documents required|how to apply|application (process|procedure|steps)|selection process|important dates|programme duration|training details|job responsibilities|responsibilities|terms and conditions|additional information|funding coverage|what the grant covers|position overview|role overview|key responsibilities|requirements|application instructions|selection criteria|funding|duration|location|compensation|salary|stipend)\s*:?$/i;
+
+  function headingText(line) {
+    return line
+      .replace(/^#{1,4}\s*/, "")
+      .replace(/^\*\*/, "")
+      .replace(/\*\*:?$/, "")
+      .replace(/:$/, "")
+      .trim();
+  }
+
+  function isHeading(line) {
+    const clean = headingText(line).replace(/\*\*/g, "").trim();
+
+    return (
+      /^#{1,4}\s+/.test(line) ||
+      /^\*\*.+\*\*:?$/.test(line) ||
+      headingPattern.test(clean)
+    );
+  }
+
+  function appendInlineText(element, value) {
+    const pattern = /\*\*(.+?)\*\*|__(.+?)__/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(value)) !== null) {
+      element.appendChild(
+        document.createTextNode(value.slice(lastIndex, match.index))
+      );
+
+      const strong = document.createElement("strong");
+      strong.textContent = match[1] || match[2];
+      element.appendChild(strong);
+
+      lastIndex = pattern.lastIndex;
     }
 
-    function nrGeneric(items) {
-      const counts = {};
+    element.appendChild(
+      document.createTextNode(value.slice(lastIndex))
+    );
+  }
 
-      items.forEach(item => {
-        if (item.image_url) {
-          counts[item.image_url] = (counts[item.image_url] || 0) + 1;
-        }
-      });
+  function appendRichText(target, value) {
+    const lines = String(value || "")
+      .replace(/\r\n?/g, "\n")
+      .split("\n");
 
-      const result = new Set();
+    let paragraph = [];
+    let list = null;
+    let listType = "";
 
-      Object.keys(counts).forEach(url => {
-        if (counts[url] > 2) result.add(url);
-      });
+    function flushParagraph() {
+      const content = paragraph.join(" ").replace(/\s+/g, " ").trim();
 
-      return result;
+      if (content) {
+        const p = document.createElement("p");
+        appendInlineText(p, content);
+        target.appendChild(p);
+      }
+
+      paragraph = [];
     }
 
-    function nrRow(item) {
-      const url = "/opportunity-details?id=" + encodeURIComponent(item.id);
-      const deadline = nrDeadline(item.deadline);
-      const category = item.category ? nrEsc(item.category) : "Opportunity";
-
-      return `
-        <article class="nrow">
-          <span class="ncat">${category}</span>
-          <h3 class="ntitle">
-            <a href="${nrEsc(url)}">${nrEsc(item.title)}</a>
-          </h3>
-          <div class="norg">${nrEsc(item.organization || "")}</div>
-          <div class="nmeta ${deadline.cls}">${nrEsc(deadline.text)}</div>
-        </article>
-      `;
+    function flushList() {
+      if (list && list.children.length) target.appendChild(list);
+      list = null;
+      listType = "";
     }
 
-    /* DATE FORMATTING */
-    function parseDate(value) {
-      if (!value) return null;
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
 
-      const raw = String(value);
-      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-
-      const date = match
-        ? new Date(
-            Number(match[1]),
-            Number(match[2]) - 1,
-            Number(match[3])
-          )
-        : new Date(raw);
-
-      return Number.isNaN(date.getTime()) ? null : date;
-    }
-
-    function formatDate(value) {
-      const date = parseDate(value);
-      if (!date) return "";
-
-      return new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }).format(date);
-    }
-
-    /* SAFE URL VALIDATION */
-    function safeURL(value) {
-      if (!value) return "";
-
-      try {
-        const url = new URL(String(value).trim());
-
-        if (url.protocol !== "https:" && url.protocol !== "http:") {
-          return "";
-        }
-
-        return url.href;
-      } catch {
-        return "";
-      }
-    }
-
-    /* ERROR HANDLING */
-    function showError(message, title = "Opportunity unavailable") {
-      loadingState.hidden = true;
-      detailsContent.hidden = true;
-      errorState.hidden = false;
-
-      setText("errorTitle", title);
-      setText("errorMessage", message);
-
-      window.NOH_PAGE_READY = true;
-
-      if (window.NOH_PAGEVIEW) window.NOH_PAGEVIEW();
-    }
-
-    /* BOOKMARK INTEGRATION */
-    function updateBookmarkButton() {
-      if (!bookmarkButton || !currentOpportunityId) return;
-
-      const api = window.NOH_BOOKMARKS;
-
-      if (
-        !api ||
-        typeof api.isSaved !== "function" ||
-        typeof api.add !== "function" ||
-        typeof api.remove !== "function"
-      ) {
-        bookmarkButton.disabled = true;
-        bookmarkButton.textContent = "Saving is unavailable";
-        return;
-      }
-
-      try {
-        const saved = api.isSaved(currentOpportunityId);
-
-        bookmarkButton.disabled = false;
-        bookmarkButton.classList.toggle("is-saved", saved);
-        bookmarkButton.setAttribute("aria-pressed", String(saved));
-
-        bookmarkButton.textContent = saved
-          ? "Saved to your list"
-          : "Save opportunity";
-      } catch (error) {
-        console.error("NOH bookmark status error:", error);
-        bookmarkButton.disabled = true;
-        bookmarkButton.textContent = "Saved status unavailable";
-      }
-    }
-
-    function initialiseBookmarkButton(id) {
-      currentOpportunityId = String(id || "");
-
-      if (!currentOpportunityId) {
-        bookmarkButton.disabled = true;
-        bookmarkButton.textContent = "Bookmark unavailable";
-        return;
-      }
-
-      updateBookmarkButton();
-    }
-
-    async function isSignedIn() {
-      try {
-        const client = window.NOH_SUPABASE_CLIENT;
-        if (!client) return false;
-
-        const { data } = await client.auth.getSession();
-        return Boolean(data?.session?.user);
-      } catch {
-        return false;
-      }
-    }
-
-    bookmarkButton.addEventListener("click", async () => {
-      if (!currentOpportunityId) return;
-
-      if (!(await isSignedIn())) {
-        bookmarkButton.textContent = "Sign in to save this opportunity";
-        bookmarkButton.disabled = true;
-
-        setTimeout(() => {
-          window.location.assign(
-            "/auth.html?mode=login&redirect=" +
-            encodeURIComponent(
-              window.location.pathname + window.location.search
-            )
-          );
-        }, 1200);
-
-        return;
-      }
-
-      const api = window.NOH_BOOKMARKS;
-
-      if (
-        !api ||
-        typeof api.isSaved !== "function" ||
-        typeof api.add !== "function" ||
-        typeof api.remove !== "function"
-      ) {
-        bookmarkButton.disabled = true;
-        bookmarkButton.textContent = "Bookmark service unavailable";
-        return;
-      }
-
-      try {
-        const saved = api.isSaved(currentOpportunityId);
-
-        if (saved) {
-          api.remove(currentOpportunityId);
-        } else {
-          api.add(currentOpportunityId);
-        }
-
-        updateBookmarkButton();
-      } catch (error) {
-        console.error("NOH bookmark update error:", error);
-        bookmarkButton.textContent = "Could not update saved list";
-
-        alert("We could not update your saved opportunities. Please try again.");
-      }
-    });
-
-    window.addEventListener("noh:bookmarks-updated", updateBookmarkButton);
-
-    window.addEventListener("storage", event => {
-      if (event.key === BOOKMARKS_KEY) updateBookmarkButton();
-    });
-
-    /* PROFESSIONAL DESCRIPTION RENDERER */
-    function buildDescription(data) {
-      const box = $("opportunityDescription");
-      box.replaceChildren();
-
-      const description = String(data.description || "").trim();
-      const eligibility = String(data.eligibility || "").trim();
-
-      const headingPattern =
-        /^(about (the )?opportunity|programme overview|program overview|opportunity overview|benefits( of the opportunity)?|eligibility( requirements| criteria)?|who can apply|required qualifications|available (fields|courses|categories)|fields of study|areas of focus|required documents|documents required|how to apply|application (process|procedure|steps)|selection process|important dates|programme duration|training details|job responsibilities|responsibilities|terms and conditions|additional information|funding coverage|what the grant covers)\s*:?$/i;
-
-      function isHeading(line) {
-        const clean = line
-          .replace(/^#{1,4}\s*/, "")
-          .replace(/\*\*/g, "")
-          .replace(/:$/, "")
-          .trim();
-
-        return (
-          /^#{1,4}\s+/.test(line) ||
-          /^\*\*.+\*\*:?$/.test(line) ||
-          headingPattern.test(clean)
-        );
-      }
-
-      function headingText(line) {
-        return line
-          .replace(/^#{1,4}\s*/, "")
-          .replace(/^\*\*/, "")
-          .replace(/\*\*:?$/, "")
-          .replace(/:$/, "")
-          .trim();
-      }
-
-      function appendInlineText(element, value) {
-        const pattern = /\*\*(.+?)\*\*|__(.+?)__/g;
-        let lastIndex = 0;
-        let match;
-
-        while ((match = pattern.exec(value)) !== null) {
-          element.appendChild(
-            document.createTextNode(value.slice(lastIndex, match.index))
-          );
-
-          const strong = document.createElement("strong");
-          strong.textContent = match[1] || match[2];
-          element.appendChild(strong);
-
-          lastIndex = pattern.lastIndex;
-        }
-
-        element.appendChild(
-          document.createTextNode(value.slice(lastIndex))
-        );
-      }
-
-      function appendRichText(target, value) {
-        const lines = String(value || "")
-          .replace(/\r\n?/g, "\n")
-          .split("\n");
-
-        let paragraph = [];
-        let list = null;
-        let listType = "";
-
-        function flushParagraph() {
-          const text = paragraph.join(" ").replace(/\s+/g, " ").trim();
-
-          if (text) {
-            const p = document.createElement("p");
-            appendInlineText(p, text);
-            target.appendChild(p);
-          }
-
-          paragraph = [];
-        }
-
-        function flushList() {
-          if (list && list.children.length) {
-            target.appendChild(list);
-          }
-
-          list = null;
-          listType = "";
-        }
-
-        for (const rawLine of lines) {
-          const line = rawLine.trim();
-
-          if (!line) {
-            flushParagraph();
-            flushList();
-            continue;
-          }
-
-          if (isHeading(line)) {
-            flushParagraph();
-            flushList();
-
-            const heading = document.createElement("h3");
-            heading.textContent = headingText(line);
-            target.appendChild(heading);
-            continue;
-          }
-
-          const bullet = /^(?:[-*•▪◦])\s+(.+)$/.exec(line);
-          const numbered = /^(?:\d+[.)]|[a-zA-Z][.)])\s+(.+)$/.exec(line);
-
-          if (bullet || numbered) {
-            flushParagraph();
-
-            const type = bullet ? "ul" : "ol";
-
-            if (!list || listType !== type) {
-              flushList();
-              list = document.createElement(type);
-              listType = type;
-            }
-
-            const li = document.createElement("li");
-            appendInlineText(li, (bullet || numbered)[1].trim());
-            list.appendChild(li);
-            continue;
-          }
-
-          flushList();
-          paragraph.push(line);
-        }
-
+      if (!line) {
         flushParagraph();
         flushList();
+        continue;
       }
 
-      if (description) {
-        appendRichText(box, description);
-      } else {
-        const p = document.createElement("p");
-        p.textContent =
-          "A detailed description has not been provided. Please consult the official source for complete information.";
-        box.appendChild(p);
+      if (isHeading(line)) {
+        flushParagraph();
+        flushList();
+
+        const heading = document.createElement("h3");
+        heading.textContent = headingText(line);
+        target.appendChild(heading);
+        continue;
       }
 
-      if (eligibility) {
-        const normalise = value =>
-          value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const bullet = /^(?:[-*•▪◦])\s+(.+)$/.exec(line);
+      const numbered = /^(?:\d+[.)]|[a-zA-Z][.)])\s+(.+)$/.exec(line);
 
-        const descText = normalise(description);
-        const eligibilityText = normalise(eligibility);
+      if (bullet || numbered) {
+        flushParagraph();
 
-        const alreadyIncluded =
-          eligibilityText.length > 0 &&
-          descText.includes(eligibilityText);
+        const type = bullet ? "ul" : "ol";
 
-        if (!alreadyIncluded) {
-          const heading = document.createElement("h3");
-          heading.textContent = "Eligibility Requirements";
-          box.appendChild(heading);
-          appendRichText(box, eligibility);
+        if (!list || listType !== type) {
+          flushList();
+          list = document.createElement(type);
+          listType = type;
         }
+
+        const li = document.createElement("li");
+        appendInlineText(li, (bullet || numbered)[1].trim());
+        list.appendChild(li);
+        continue;
       }
+
+      flushList();
+      paragraph.push(line);
     }
 
-    /* APPLY BUTTON */
-    function setApply(element, url, closed) {
-      if (!element) return;
+    flushParagraph();
+    flushList();
+  }
 
-      if (url && !closed) {
-        element.href = url;
-        element.classList.remove("disabled");
-        element.removeAttribute("aria-disabled");
-        element.textContent = "Apply on the official website";
-        element.setAttribute(
-          "aria-label",
-          "Apply for this opportunity on the official website"
-        );
-      } else {
-        element.removeAttribute("href");
-        element.classList.add("disabled");
-        element.setAttribute("aria-disabled", "true");
+  if (description) {
+    appendRichText(box, description);
+  } else {
+    const p = document.createElement("p");
+    p.textContent =
+      "Detailed programme information has not been provided. Please consult the official source before applying.";
+    box.appendChild(p);
+  }
 
-        element.textContent = closed
-          ? "Applications closed"
-          : "Application link unavailable";
-      }
-    }
+  /*
+   * Eligibility is added separately only when the description
+   * does not already contain substantially the same information.
+   */
 
-    /* RELATED OPPORTUNITIES */
-    async function loadMoreLike(data) {
-      try {
-        const query = new URLSearchParams({
-          select: "id,title,organization,category,deadline,image_url",
-          status: "eq.published",
-          id: "neq." + data.id,
-          category: "eq." + (data.category || "Other"),
-          order: "created_at.desc",
-          limit: "12"
-        });
+  if (eligibility) {
+    const normalise = value =>
+      value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-        const response = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
-          {
-            headers: {
-              apikey: SUPABASE_PUBLISHABLE_KEY,
-              Accept: "application/json"
-            }
-          }
-        );
+    const descText = normalise(description);
+    const eligibilityText = normalise(eligibility);
 
-        const rows = response.ok ? await response.json() : [];
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const open = rows.filter(item => {
-          if (!item.deadline) return true;
-
-          const deadline = parseDate(item.deadline);
-          return deadline && deadline >= today;
-        }).slice(0, 4);
-
-        if (!open.length) return;
-
-        const generic = nrGeneric(rows);
-
-        $("moreList").innerHTML = open.map(item =>
-          nrRow(item)
-        ).join("");
-
-        const category = data.category || "";
-
-        $("moreAll").href = "/category" +
-          (category ? "?c=" + encodeURIComponent(category) : "");
-
-        $("moreAll").textContent =
-          "View all " +
-          (category ? category.toLowerCase() : "opportunities");
-
-        $("moreLike").hidden = false;
-      } catch (error) {
-        console.error("Related opportunities unavailable:", error);
-      }
-    }
-
-    /* AVOID GENERIC REPEATED HERO IMAGES */
-    async function hideGenericHero(url, heroBox) {
-      try {
-        const response = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id&image_url=eq.${encodeURIComponent(url)}&limit=3`,
-          {
-            headers: {
-              apikey: SUPABASE_PUBLISHABLE_KEY,
-              Accept: "application/json"
-            }
-          }
-        );
-
-        const rows = response.ok ? await response.json() : [];
-
-        if (rows.length > 2) {
-          heroBox.classList.add("no-image");
-        }
-      } catch {
-        /* Keep the image if the check fails. */
-      }
-    }
-
-    /* LOAD OPPORTUNITY FROM SUPABASE */
-    async function loadOpportunity() {
-      const params = new URLSearchParams(window.location.search);
-      const opportunityId = params.get("id");
-
-      if (!opportunityId) {
-        showError(
-          "No opportunity ID was provided. Return to the opportunities page and select an opportunity.",
-          "Missing opportunity"
-        );
-        return;
-      }
-
-      const uuidPattern =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-      if (!uuidPattern.test(opportunityId)) {
-        showError(
-          "The opportunity link contains an invalid ID.",
-          "Invalid opportunity link"
-        );
-        return;
-      }
-
-      if (
-        !SUPABASE_PUBLISHABLE_KEY ||
-        !SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
-      ) {
-        showError(
-          "The Supabase publishable key is missing or invalid.",
-          "Configuration required"
-        );
-        return;
-      }
-
-      try {
-        const query = new URLSearchParams({
-          select: "*",
-          id: `eq.${opportunityId}`,
-          status: "in.(published,closed)",
-          limit: "1"
-        });
-
-        const response = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
-          {
-            method: "GET",
-            headers: {
-              apikey: SUPABASE_PUBLISHABLE_KEY,
-              Accept: "application/json"
-            }
-          }
-        );
-
-        const responseBody = await response.text();
-        let opportunities;
-
-        try {
-          opportunities = JSON.parse(responseBody);
-        } catch {
-          throw new Error(
-            "Invalid Supabase response: " + responseBody.slice(0, 300)
-          );
-        }
-
-        if (!response.ok) {
-          throw new Error(
-            `Supabase error ${response.status}: ${
-              opportunities.message ||
-              opportunities.details ||
-              responseBody
-            }`
-          );
-        }
-
-        if (
-          !Array.isArray(opportunities) ||
-          opportunities.length === 0
-        ) {
-          showError(
-            "This opportunity may have expired, been unpublished or is no longer available.",
-            "Opportunity not found"
-          );
-          return;
-        }
-
-        const record = opportunities.find(
-          item =>
-            String(item.id).toLowerCase() === opportunityId.toLowerCase()
-        );
-
-        if (!record) {
-          showError(
-            "This opportunity may no longer be available.",
-            "Opportunity not found"
-          );
-          return;
-        }
-
-        displayOpportunity(record);
-      } catch (error) {
-        console.error("Opportunity loading error:", error);
-
-        showError(
-          error.message || "An unexpected error occurred.",
-          "Unable to load opportunity"
-        );
-      }
-    }
-
-    /* DISPLAY OPPORTUNITY */
-    function displayOpportunity(data) {
-      initialiseBookmarkButton(data.id);
-
-      const reportLink = $("reportLink");
-
-      if (reportLink) {
-        reportLink.href =
-          "/contact?subject=report&ref=" + encodeURIComponent(data.id);
-      }
-
-      const isClosed = data.status === "closed";
-      const deadlineInfo = nrDeadline(data.deadline);
-
-      setText("opportunityTitle", data.title || "Untitled opportunity");
-      setText("opportunityCategory", data.category || "Opportunity");
-
-      setText(
-        "opportunityOrganisation",
-        data.organization || "Organisation not specified"
+    const alreadyIncluded =
+      eligibilityText &&
+      (
+        descText.includes(eligibilityText) ||
+        eligibilityText.includes(descText)
       );
 
-      buildDescription(data);
+    if (!alreadyIncluded) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Eligibility";
+      box.appendChild(heading);
 
-      /* FACTS */
-      const deadline = formatDate(data.deadline);
+      appendRichText(box, eligibility);
+    }
+  }
+}
 
-      setText("factDeadlineVal", deadline || "Not specified");
-      setText("factCountdown", deadline ? deadlineInfo.text : "");
+/* Application button */
 
-      $("factDeadline").classList.toggle(
-        "soon",
-        deadlineInfo.cls === "is-soon"
+function setApply(element, url, closed) {
+  if (!element) return;
+
+  if (url && !closed) {
+    element.href = url;
+    element.classList.remove("disabled");
+    element.removeAttribute("aria-disabled");
+    element.textContent = "Apply on the official website";
+    element.setAttribute(
+      "aria-label",
+      "Apply for this opportunity on the official website"
+    );
+  } else {
+    element.removeAttribute("href");
+    element.classList.add("disabled");
+    element.setAttribute("aria-disabled", "true");
+
+    element.textContent = closed
+      ? "Applications closed"
+      : "Application link unavailable";
+  }
+}
+
+/* Image validation */
+
+async function hideGenericHero(url, heroBox) {
+  try {
+    const query = new URLSearchParams({
+      select: "id",
+      image_url: "eq." + url,
+      limit: "3"
+    });
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
+      {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Accept: "application/json"
+        }
+      }
+    );
+
+    const rows = response.ok ? await response.json() : [];
+
+    if (rows.length > 2) heroBox.classList.add("no-image");
+
+  } catch {
+    // Keep the image if the check fails.
+  }
+}
+
+/* Load opportunity */
+
+async function loadOpportunity() {
+  const params = new URLSearchParams(window.location.search);
+  const opportunityId = params.get("id");
+
+  if (!opportunityId) {
+    showError(
+      "No opportunity ID was provided. Return to the opportunities page and select an opportunity.",
+      "Missing opportunity"
+    );
+    return;
+  }
+
+  const uuidPattern =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+  if (!uuidPattern.test(opportunityId)) {
+    showError(
+      "The opportunity link contains an invalid ID.",
+      "Invalid opportunity link"
+    );
+    return;
+  }
+
+  if (
+    !SUPABASE_PUBLISHABLE_KEY ||
+    !SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
+  ) {
+    showError(
+      "The Supabase publishable key is missing or invalid.",
+      "Configuration required"
+    );
+    return;
+  }
+
+  try {
+    const query = new URLSearchParams({
+      select: "*",
+      id: "eq." + opportunityId,
+      status: "in.(published,closed)",
+      limit: "1"
+    });
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
+      {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Accept: "application/json"
+        }
+      }
+    );
+
+    const responseBody = await response.text();
+
+    let opportunities;
+
+    try {
+      opportunities = JSON.parse(responseBody);
+    } catch {
+      throw new Error(
+        "Invalid Supabase response: " + responseBody.slice(0, 300)
       );
+    }
 
-      $("factDeadline").classList.toggle(
-        "closed",
-        deadlineInfo.cls === "is-closed" || isClosed
+    if (!response.ok) {
+      throw new Error(
+        `Supabase error ${response.status}: ${
+          opportunities.message ||
+          opportunities.details ||
+          responseBody
+        }`
       );
+    }
 
-      setText("factLocationVal", data.location || "Not specified");
-      setText("factCategoryVal", data.category || "Not specified");
-      setText("factPostedVal", formatDate(data.created_at) || "—");
+    if (!Array.isArray(opportunities) || !opportunities.length) {
+      showError(
+        "This opportunity may have expired, been unpublished or is no longer available.",
+        "Opportunity not found"
+      );
+      return;
+    }
 
-      /* IMAGE */
-      const imageURL = safeURL(data.image_url);
-      const image = $("opportunityImage");
-      const backdrop = $("opportunityBackdrop");
-      const heroBox = image.parentElement;
+    const record = opportunities.find(
+      item => String(item.id).toLowerCase() === opportunityId.toLowerCase()
+    );
 
-      heroBox.classList.toggle("no-image", !imageURL);
+    if (!record) {
+      showError(
+        "This opportunity may no longer be available.",
+        "Opportunity not found"
+      );
+      return;
+    }
 
+    displayOpportunity(record);
+
+  } catch (error) {
+    console.error("Opportunity loading error:", error);
+
+    showError(
+      error.message || "An unexpected error occurred.",
+      "Unable to load opportunity"
+    );
+  }
+}
+
+/* Display opportunity */
+
+function displayOpportunity(data) {
+  initialiseBookmarkButton(data.id);
+
+  const reportLink = $("reportLink");
+
+  if (reportLink) {
+    reportLink.href =
+      "/contact?subject=report&ref=" + encodeURIComponent(data.id);
+  }
+
+  const isClosed = data.status === "closed";
+  const deadlineInfo = nrDeadline(data.deadline);
+
+  setText("opportunityTitle", data.title || "Untitled opportunity");
+  setText("opportunityCategory", data.category || "Opportunity");
+
+  setText(
+    "opportunityOrganisation",
+    data.organization || "Organisation not specified"
+  );
+
+  buildDescription(data);
+
+  /* Facts */
+
+  const deadline = formatDate(data.deadline);
+
+  setText("factDeadlineVal", deadline || "Not specified");
+  setText("factCountdown", deadline ? deadlineInfo.text : "");
+
+  $("factDeadline").classList.toggle(
+    "soon",
+    deadlineInfo.cls === "is-soon"
+  );
+
+  $("factDeadline").classList.toggle(
+    "closed",
+    deadlineInfo.cls === "is-closed" || isClosed
+  );
+
+  setText("factLocationVal", data.location || "Not specified");
+  setText("factCategoryVal", data.category || "Not specified");
+  setText("factPostedVal", formatDate(data.created_at) || "—");
+
+  /* Image */
+
+  const imageURL = safeURL(data.image_url);
+  const image = $("opportunityImage");
+  const backdrop = $("opportunityBackdrop");
+  const heroBox = image.parentElement;
+
+  heroBox.classList.toggle("no-image", !imageURL);
+
+  image.classList.remove("loaded");
+  image.removeAttribute("src");
+
+  backdrop.classList.remove("loaded");
+  backdrop.removeAttribute("src");
+
+  if (imageURL) {
+    image.alt = data.title || "Opportunity image";
+
+    backdrop.onload = () => backdrop.classList.add("loaded");
+    backdrop.onerror = () => backdrop.classList.remove("loaded");
+    backdrop.src = imageURL;
+
+    image.onload = () => image.classList.add("loaded");
+
+    image.onerror = () => {
       image.classList.remove("loaded");
-      image.removeAttribute("src");
-
       backdrop.classList.remove("loaded");
-      backdrop.removeAttribute("src");
+      heroBox.classList.add("no-image");
+    };
 
-      if (imageURL) {
-        image.alt = data.title || "Opportunity image";
+    image.src = imageURL;
+    hideGenericHero(imageURL, heroBox);
+  }
 
-        backdrop.onload = () => backdrop.classList.add("loaded");
-        backdrop.onerror = () => backdrop.classList.remove("loaded");
-        backdrop.src = imageURL;
+  /* Sidebar deadline */
 
-        image.onload = () => image.classList.add("loaded");
+  $("deadlineBox").classList.remove("expired");
+  setText("sidebarDeadline", deadline || "Not specified");
 
-        image.onerror = () => {
-          image.classList.remove("loaded");
-          backdrop.classList.remove("loaded");
-          heroBox.classList.add("no-image");
-        };
+  if (isClosed || deadlineInfo.cls === "is-closed") {
+    $("deadlineBox").classList.add("expired");
 
-        image.src = imageURL;
-        hideGenericHero(imageURL, heroBox);
-      }
+    if (deadline) {
+      setText("sidebarDeadline", deadline + " — Closed");
+    }
+  }
 
-      /* SIDEBAR DEADLINE */
-      $("deadlineBox").classList.remove("expired");
-      setText("sidebarDeadline", deadline || "Not specified");
+  /* Verification */
 
-      if (isClosed || deadlineInfo.cls === "is-closed") {
-        $("deadlineBox").classList.add("expired");
+  const verifiedDate = formatDate(data.verified_at);
 
-        if (deadline) {
-          setText("sidebarDeadline", deadline + " — Closed");
-        }
-      }
+  if (verifiedDate) {
+    $("verifiedLabel").classList.add("visible");
+    setText("verifiedDateText", verifiedDate);
+    $("unverifiedNote").hidden = true;
+    setText("quickVerification", "Checked on " + verifiedDate);
+  } else {
+    $("verifiedLabel").classList.remove("visible");
+    $("unverifiedNote").hidden = false;
+    setText("quickVerification", "Not yet independently checked");
+  }
 
-      /* VERIFICATION */
-      const verifiedDate = formatDate(data.verified_at);
+  /* Application URL */
 
-      if (verifiedDate) {
-        $("verifiedLabel").classList.add("visible");
-        setText("verifiedDateText", verifiedDate);
-        $("unverifiedNote").hidden = true;
-        setText("quickVerification", "Checked on " + verifiedDate);
-      } else {
-        $("verifiedLabel").classList.remove("visible");
-        $("unverifiedNote").hidden = false;
-        setText("quickVerification", "Not yet independently checked");
-      }
+  const applicationURL =
+    safeURL(data.application_url) ||
+    safeURL(data.source_url);
 
-      /* APPLICATION LINK — SINGLE PRIMARY BUTTON */
-      const applicationURL =
-        safeURL(data.application_url) ||
-        safeURL(data.source_url);
+  setApply($("applyButton"), applicationURL, isClosed);
 
-      setApply($("applyButton"), applicationURL, isClosed);
+  /* Original source */
 
-      /* ORIGINAL SOURCE */
-      const sourceURL = safeURL(data.source_url);
+  const sourceURL = safeURL(data.source_url);
 
-      if (sourceURL && sourceURL !== applicationURL) {
-        $("sourceLink").href = sourceURL;
-        $("sourceLink").hidden = false;
-      } else {
-        $("sourceLink").hidden = true;
-        $("sourceLink").removeAttribute("href");
-      }
+  if (sourceURL && sourceURL !== applicationURL) {
+    $("sourceLink").href = sourceURL;
+    $("sourceLink").hidden = false;
+  } else {
+    $("sourceLink").hidden = true;
+    $("sourceLink").removeAttribute("href");
+  }
 
-      /* CLOSED OPPORTUNITIES */
-      $("closedNotice").hidden = !isClosed;
+  /* Closed opportunities */
 
-      if (isClosed) {
-        const more = $("closedMore");
+  $("closedNotice").hidden = !isClosed;
 
-        if (more && data.category) {
-          more.href =
-            "/category?c=" + encodeURIComponent(data.category);
+  if (isClosed && data.category) {
+    $("closedMore").href =
+      "/category?c=" + encodeURIComponent(data.category);
 
-          more.textContent =
-            "View open " + data.category.toLowerCase() + " opportunities";
-        }
-      }
+    $("closedMore").textContent =
+      "View open " + data.category.toLowerCase() + " opportunities";
+  }
 
-      /* CATEGORY NAVIGATION */
-      const back = $("backLink");
+  /* Category navigation */
 
-      if (back && data.category) {
-        back.href =
-          "/category?c=" + encodeURIComponent(data.category);
-      }
+  if (data.category) {
+    $("backLink").href =
+      "/category?c=" + encodeURIComponent(data.category);
+  }
 
-      /* SEO TITLE AND DESCRIPTION */
-      document.title =
-        `${data.title || "Opportunity Details"}${isClosed ? " (Closed)" : ""} | Naija Opportunity Hub`;
+  /* SEO */
 
-      const snippet = String(data.description || "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 155);
+  document.title =
+    `${data.title || "Opportunity Details"}${isClosed ? " (Closed)" : ""} | Naija Opportunity Hub`;
 
-      if (snippet) {
-        let meta = document.querySelector('meta[name="description"]');
+  const snippet = String(data.description || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 155);
 
-        if (!meta) {
-          meta = document.createElement("meta");
-          meta.name = "description";
-          document.head.appendChild(meta);
-        }
+  if (snippet) {
+    let meta = document.querySelector('meta[name="description"]');
 
-        meta.content = (isClosed ? "Closed. " : "") + snippet;
-      }
-
-      /* SHOW CONTENT */
-      loadingState.hidden = true;
-      errorState.hidden = true;
-      detailsContent.hidden = false;
-
-      updateBookmarkButton();
-      loadMoreLike(data);
-
-      window.NOH_PAGE_READY = true;
-
-      if (window.NOH_PAGEVIEW) {
-        window.NOH_PAGEVIEW();
-      }
-
-      if (window.NOH_ADS_REFRESH) {
-        window.NOH_ADS_REFRESH();
-      }
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
     }
 
-    /* APPLICATION CLICK ANALYTICS */
-    $("applyButton").addEventListener("click", () => {
-      if (
-        window.NOH_TRACK &&
-        currentOpportunityId &&
-        !$("applyButton").classList.contains("disabled")
-      ) {
-        window.NOH_TRACK("apply_click", {
-          opportunity_id: currentOpportunityId,
-          opportunity_title: $("opportunityTitle").textContent
-        });
-      }
+    meta.content = (isClosed ? "Closed. " : "") + snippet;
+  }
+
+  /* Show content */
+
+  loadingState.hidden = true;
+  errorState.hidden = true;
+  detailsContent.hidden = false;
+
+  updateBookmarkButton();
+  loadMoreLike(data);
+
+  window.NOH_PAGE_READY = true;
+
+  if (window.NOH_PAGEVIEW) window.NOH_PAGEVIEW();
+  if (window.NOH_ADS_REFRESH) window.NOH_ADS_REFRESH();
+}
+
+/* Application analytics */
+
+$("applyButton").addEventListener("click", () => {
+  if (
+    window.NOH_TRACK &&
+    currentOpportunityId &&
+    !$("applyButton").classList.contains("disabled")
+  ) {
+    window.NOH_TRACK("apply_click", {
+      opportunity_id: currentOpportunityId,
+      opportunity_title: $("opportunityTitle").textContent
     });
+  }
+});
 
-    /* SHARE OPPORTUNITY */
-    $("shareButton").addEventListener("click", async () => {
-      const shareData = {
-        title: document.title,
-        text: "Explore this opportunity on Naija Opportunity Hub.",
-        url: window.location.href
-      };
+/* Share */
 
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else if (navigator.clipboard) {
-          await navigator.clipboard.writeText(window.location.href);
+$("shareButton").addEventListener("click", async () => {
+  const shareData = {
+    title: document.title,
+    text: "Explore this opportunity on Naija Opportunity Hub.",
+    url: window.location.href
+  };
 
-          $("shareButton").textContent = "Link copied";
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href);
 
-          setTimeout(() => {
-            $("shareButton").textContent = "Share this opportunity";
-          }, 2200);
-        } else {
-          window.prompt(
-            "Copy this opportunity link:",
-            window.location.href
-          );
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Share error:", error);
-        }
-      }
-    });
+      $("shareButton").textContent = "Link copied";
 
-    /* INITIALISE */
-    $("currentYear").textContent = new Date().getFullYear();
-    loadOpportunity();
-  </script>
+      setTimeout(() => {
+        $("shareButton").textContent = "Share opportunity";
+      }, 2200);
+    } else {
+      window.prompt(
+        "Copy this opportunity link:",
+        window.location.href
+      );
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("Share error:", error);
+    }
+  }
+});
+
+/* Initialise */
+
+$("currentYear").textContent = new Date().getFullYear();
+
+loadOpportunity();
+
+</script>
+
 </body>
 </html>
