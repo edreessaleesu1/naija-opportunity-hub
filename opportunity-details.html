@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -687,6 +686,81 @@
       .footer-brand { grid-column: auto; }
     }
 
+
+    /* Category bar */
+    .cat-bar { border-top: 1px solid var(--rule); background: #fff; }
+    .cat-bar .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .cat-bar .wrap::-webkit-scrollbar { display: none; }
+    .cat-bar a { flex: none; padding: 11px 13px; color: var(--text); font-size: .78rem; font-weight: 600; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .cat-bar a:hover { color: var(--brand); }
+    .cat-bar a[aria-current="page"] { color: var(--brand); border-bottom-color: var(--brand); }
+
+    .facts-job { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; border-top: 0; }
+    .facts-job .fact:not([hidden]):first-of-type { padding-left: 0; }
+    @media (max-width: 600px) { .facts-job { grid-template-columns: 1fr; row-gap: 10px; } .facts-job .fact { border-right: 0; padding-left: 0; } }
+
+    /* Share bar */
+    .share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+    .share-bar > span { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-right: 4px; }
+    .share-bar a, .share-bar button { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px; color: var(--text); background: #fff; border: 1px solid var(--rule); border-radius: 5px; font-size: .76rem; font-weight: 600; }
+    .share-bar a:hover, .share-bar button:hover { color: var(--brand); border-color: var(--brand); }
+
+    /* Table of contents */
+    .toc { margin: 0 0 22px; padding: 14px 16px; background: #f7f8f4; border: 1px solid var(--rule); border-radius: 6px; }
+    .toc strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+    .toc ol { margin: 0; padding-left: 18px; }
+    .toc li { padding: 1px 0; font-size: .84rem; }
+    .toc a { color: var(--brand); font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .plain h3 { scroll-margin-top: 130px; }
+
+    /* Before you apply */
+    .prep { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--rule); border-left: 3px solid var(--brand); border-radius: 6px; background: #fff; }
+    .prep h3 { margin-bottom: 8px; color: var(--ink); font-size: .92rem; font-weight: 800; }
+    .prep ul { margin: 0 0 12px; padding-left: 18px; }
+    .prep li { padding: 2px 0; font-size: .84rem; line-height: 1.6; }
+    .prep li::marker { color: var(--brand); }
+    .prep-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .prep-links a { padding: 7px 12px; color: var(--brand); border: 1px solid #cfdcd4; border-radius: 5px; font-size: .76rem; font-weight: 700; }
+    .prep-links a:hover { background: #f1f6f1; border-color: var(--brand); }
+    .warn { margin-top: 12px; padding: 10px 12px; background: #fff8e8; border: 1px solid #efdca8; border-radius: 5px; color: #5d4308; font-size: .8rem; line-height: 1.55; }
+
+    /* Ads (rendered only when a slot ID is configured) */
+    .ad-unit { margin: 24px 0; text-align: center; min-height: 0; }
+    .ad-unit[hidden] { display: none !important; }
+    .ad-unit small { display: block; margin-bottom: 4px; color: var(--muted); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Previous / next */
+    .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .pn a { display: block; padding: 14px 16px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+    .pn a:hover { border-color: var(--brand); }
+    .pn small { display: block; margin-bottom: 3px; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .pn span { display: block; color: var(--ink); font-size: .84rem; font-weight: 700; line-height: 1.45; }
+    .pn .next { text-align: right; }
+
+    /* Sidebar boxes */
+    .cat-list a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); color: var(--text); font-size: .82rem; font-weight: 500; }
+    .cat-list a:last-child { border-bottom: 0; padding-bottom: 0; }
+    .cat-list a:hover { color: var(--brand); }
+    .cat-list em { color: var(--muted); font-style: normal; font-weight: 500; }
+    .digest-box p { margin-bottom: 10px; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+    .digest-box input[type=email] { width: 100%; padding: 10px 11px; border: 1px solid #cfd6d1; border-radius: 5px; font: inherit; font-size: .8rem; }
+    .digest-box button { width: 100%; margin-top: 8px; padding: 10px; color: #fff; background: var(--brand); border: 0; border-radius: 5px; font-size: .78rem; font-weight: 700; }
+    .digest-box button:hover { background: var(--brand-dark); }
+    .digest-box button:disabled { opacity: .6; }
+    .digest-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .digest-cats { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: .74rem; }
+    .digest-cats label { display: flex; align-items: center; gap: 4px; }
+    .digest-msg { margin-top: 8px; color: var(--brand); font-size: .76rem; }
+    .follow-links a { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); color: var(--brand); font-size: .82rem; font-weight: 700; }
+    .follow-links a:last-child { border-bottom: 0; }
+
+    @media (max-width: 600px) {
+      .pn { grid-template-columns: 1fr; }
+      .pn .next { text-align: left; }
+      .cat-bar a { padding: 10px 11px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
@@ -709,10 +783,22 @@
     </a>
 
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/category" id="backLink">Opportunities</a>
+      <a href="/category" id="backLink">All opportunities</a>
       <a href="/career-kit">Career Kit</a>
       <a href="/guides" class="nav-extra">Guides</a>
       <a href="/how-we-verify" class="nav-extra">Verification</a>
+    </nav>
+  </div>
+
+  <div class="cat-bar" id="catBar">
+    <nav class="wrap" aria-label="Opportunity types">
+      <a href="/category?c=Scholarship" data-cat="Scholarship">Scholarships</a>
+      <a href="/category?c=Job" data-cat="Job">Jobs</a>
+      <a href="/category?c=Internship" data-cat="Internship">Internships</a>
+      <a href="/category?c=Fellowship" data-cat="Fellowship">Fellowships</a>
+      <a href="/category?c=Grant" data-cat="Grant">Grants</a>
+      <a href="/category?c=Training" data-cat="Training">Training</a>
+      <a href="/category?c=Volunteering" data-cat="Volunteering">Volunteering</a>
     </nav>
   </div>
 </header>
@@ -721,8 +807,8 @@
 
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a> /
-    <a href="/category">Opportunities</a> /
-    <span>Details</span>
+    <a href="/category" id="crumbCat">Opportunities</a> /
+    <span id="crumbTitle">Details</span>
   </nav>
 
   <section id="loadingState" class="status-panel">
@@ -770,18 +856,18 @@
         <div class="facts" id="facts">
 
           <div class="fact" id="factDeadline">
-            <span>Deadline</span>
+            <span id="lblDeadline">Deadline</span>
             <strong id="factDeadlineVal">Not specified</strong>
             <em id="factCountdown"></em>
           </div>
 
           <div class="fact" id="factLocation">
-            <span>Location</span>
+            <span id="lblLocation">Location</span>
             <strong id="factLocationVal">Not specified</strong>
           </div>
 
           <div class="fact">
-            <span>Category</span>
+            <span id="lblCategory">Type</span>
             <strong id="factCategoryVal">—</strong>
           </div>
 
@@ -790,6 +876,22 @@
             <strong id="factPostedVal">—</strong>
           </div>
 
+        </div>
+
+        <div class="facts facts-job" id="factsJob" hidden>
+          <div class="fact" id="factJobType" hidden><span>Job type</span><strong id="factJobTypeVal"></strong></div>
+          <div class="fact" id="factExperience" hidden><span>Experience</span><strong id="factExperienceVal"></strong></div>
+          <div class="fact" id="factSalary" hidden><span>Salary</span><strong id="factSalaryVal"></strong></div>
+        </div>
+
+        <div class="share-bar" id="shareBar" aria-label="Share this opportunity">
+          <span>Share</span>
+          <a id="shWhatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a id="shFacebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a id="shTelegram" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a id="shX" href="#" target="_blank" rel="noopener noreferrer">X</a>
+          <a id="shLinkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button id="shCopy" type="button">Copy link</button>
         </div>
 
         <div class="hero-image">
@@ -803,9 +905,23 @@
 
         <h2>Opportunity overview</h2>
 
+        <nav class="toc" id="toc" aria-label="On this page" hidden>
+          <strong>On this page</strong>
+          <ol id="tocList"></ol>
+        </nav>
+
         <div class="plain" id="opportunityDescription">
           <p>Opportunity information will appear here.</p>
         </div>
+
+        <aside class="ad-unit" id="adMid" data-slot="mid" hidden></aside>
+
+        <section class="prep" id="prep" hidden>
+          <h3 id="prepTitle">Before you apply</h3>
+          <ul id="prepList"></ul>
+          <div class="prep-links" id="prepLinks"></div>
+          <p class="warn" id="prepWarn" hidden></p>
+        </section>
 
         <div class="description-application" id="descriptionApplication">
 
@@ -827,7 +943,12 @@
 
       </section>
 
-      <div class="noh-ad" data-ad-slot="" hidden></div>
+      <nav class="pn" id="pn" aria-label="More in this category" hidden>
+        <a id="pnPrev" href="#" hidden><small>Previous</small><span></span></a>
+        <a id="pnNext" class="next" href="#" hidden><small>Next</small><span></span></a>
+      </nav>
+
+      <aside class="ad-unit" id="adEnd" data-slot="end" hidden></aside>
 
       <section class="more-like" id="moreLike" hidden>
         <h2>Related opportunities</h2>
@@ -880,6 +1001,36 @@
         </a>
 
       </section>
+
+      <section class="quick-info cat-list" id="catBox" hidden>
+        <h3>Browse by type</h3>
+        <div id="catList"></div>
+      </section>
+
+      <section class="quick-info digest-box" id="digest">
+        <h3>Daily opportunity email</h3>
+        <p>One short email at 7 AM with the newest scholarships, jobs, internships and grants. Free. Unsubscribe anytime.</p>
+        <form id="digestForm" novalidate>
+          <input type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Email address">
+          <input class="digest-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this field empty">
+          <div class="digest-cats" aria-label="Types you want (optional)">
+            <label><input type="checkbox" name="cat" value="Scholarship"> Scholarships</label>
+            <label><input type="checkbox" name="cat" value="Job"> Jobs</label>
+            <label><input type="checkbox" name="cat" value="Internship"> Internships</label>
+            <label><input type="checkbox" name="cat" value="Grant"> Grants</label>
+            <label><input type="checkbox" name="cat" value="Fellowship"> Fellowships</label>
+          </div>
+          <button type="submit">Subscribe</button>
+          <div class="digest-msg" id="digestMsg" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="quick-info follow-links" id="followBox" hidden>
+        <h3>Follow us</h3>
+        <div id="followList"></div>
+      </section>
+
+      <aside class="ad-unit" id="adSide" data-slot="side" hidden></aside>
 
       <section class="quick-info">
 
@@ -963,6 +1114,7 @@
 <script defer src="/pwa.js"></script>
 <script defer src="/noh-extras.js?v=1"></script>
 <script defer src="/consent.js"></script>
+<script defer src="/noh-digest.js?v=1"></script>
 
 <script>
 "use strict";
@@ -976,6 +1128,176 @@ const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_EDReCY3JcN4vMuypVfqcMQ_GcTEVuBq";
 
 const TABLE_NAME = "opportunities";
+
+/* ------------------------------------------------------------------
+   SITE SETTINGS: edit these and re-upload
+   ------------------------------------------------------------------ */
+
+/* Add your own links to show a "Follow us" box. Leave "" to hide. */
+const SOCIAL = {
+  facebook: "",
+  whatsapp: "",
+  telegram: "",
+  x: ""
+};
+
+/*
+  Ads. Create display ad units in AdSense, paste each unit's slot number
+  below, and the matching ad appears. Empty = no ad and no empty space.
+  Keep these empty until AdSense has approved the site.
+*/
+const ADS = {
+  client: "ca-pub-6140977755982286",
+  slots: { mid: "", end: "", side: "" }
+};
+
+/* How each type of opportunity is presented */
+const TYPES = {
+  Scholarship: {
+    plural: "Scholarships",
+    deadline: "Application deadline",
+    location: "Study location",
+    prepTitle: "Before you apply for this scholarship",
+    prep: [
+      "Check every eligibility rule: degree class, age limit, nationality and country of residence.",
+      "Collect transcripts, certificates, passport data page and any English test result early.",
+      "Ask referees at least two weeks before the deadline.",
+      "Write a statement written for this scholarship. Do not reuse one essay for several applications.",
+      "Apply only on the official website. Genuine scholarships do not charge applicants."
+    ],
+    links: [
+      ["Statement of Purpose builder", "/career-workspace?tool=sop"],
+      ["CV builder", "/career-workspace?tool=cv"],
+      ["Personal statement guide", "/guide-scholarship-personal-statement"],
+      ["Choose referees", "/guide-choose-referees"]
+    ],
+    warn: ""
+  },
+  Job: {
+    plural: "Jobs",
+    deadline: "Closing date",
+    location: "Job location",
+    prepTitle: "Before you apply for this job",
+    prep: [
+      "Match your CV to the requirements listed above and keep it to the point.",
+      "Write a short cover letter for this employer instead of a general one.",
+      "Look up the employer on its own official website before sharing personal details.",
+      "Apply before the closing date using the official link only."
+    ],
+    links: [
+      ["CV builder", "/career-workspace?tool=cv"],
+      ["Cover letter", "/career-workspace?tool=cover-letter"],
+      ["Interview preparation", "/guide-interview-preparation"],
+      ["Spot fake offers", "/guide-spot-fake-offers"]
+    ],
+    warn: "Never pay money to apply for a job, to be shortlisted or to attend an interview. Report suspicious listings using the link in the sidebar."
+  },
+  Internship: {
+    plural: "Internships",
+    deadline: "Closing date",
+    location: "Location",
+    prepTitle: "Before you apply for this internship",
+    prep: [
+      "Confirm whether the placement is paid, and the start date and duration.",
+      "Check that you meet the education or graduation requirements.",
+      "Tailor your CV to the placement and add relevant projects or coursework.",
+      "Apply only through the organisation's official channel."
+    ],
+    links: [
+      ["CV builder", "/career-workspace?tool=cv"],
+      ["Cover letter", "/career-workspace?tool=cover-letter"],
+      ["Internship guide", "/guide-internships-graduate-trainee"],
+      ["Spot fake offers", "/guide-spot-fake-offers"]
+    ],
+    warn: "Genuine internships do not ask for registration or placement fees."
+  },
+  Fellowship: {
+    plural: "Fellowships",
+    deadline: "Application deadline",
+    location: "Programme location",
+    prepTitle: "Before you apply for this fellowship",
+    prep: [
+      "Read the programme priorities and confirm that your background fits them.",
+      "Prepare a clear statement of purpose and an up-to-date CV.",
+      "Arrange referees early and share the programme details with them.",
+      "Submit through the official portal before the deadline."
+    ],
+    links: [
+      ["Statement of Purpose builder", "/career-workspace?tool=sop"],
+      ["CV builder", "/career-workspace?tool=cv"],
+      ["Choose referees", "/guide-choose-referees"],
+      ["Verify before you apply", "/guide-verify-before-you-apply"]
+    ],
+    warn: ""
+  },
+  Grant: {
+    plural: "Grants",
+    deadline: "Application deadline",
+    location: "Location",
+    prepTitle: "Before you apply for this grant",
+    prep: [
+      "Confirm whether the grant is for individuals, businesses or registered organisations.",
+      "Prepare a budget, a short work plan and any registration documents requested.",
+      "Keep the proposal specific, measurable and within the funding limit.",
+      "Apply only through the funder's official website."
+    ],
+    links: [
+      ["Verify before you apply", "/guide-verify-before-you-apply"],
+      ["Spot fake offers", "/guide-spot-fake-offers"],
+      ["CV builder", "/career-workspace?tool=cv"]
+    ],
+    warn: "Genuine grants do not ask applicants to pay a processing or release fee."
+  },
+  Training: {
+    plural: "Training",
+    deadline: "Application deadline",
+    location: "Location",
+    prepTitle: "Before you apply for this training",
+    prep: [
+      "Check the cost, schedule, format and whether a certificate is issued.",
+      "Confirm that you can attend all sessions.",
+      "Apply through the organiser's official page only."
+    ],
+    links: [
+      ["CV builder", "/career-workspace?tool=cv"],
+      ["Verify before you apply", "/guide-verify-before-you-apply"]
+    ],
+    warn: ""
+  },
+  Volunteering: {
+    plural: "Volunteering",
+    deadline: "Application deadline",
+    location: "Location",
+    prepTitle: "Before you apply to volunteer",
+    prep: [
+      "Check the time commitment, location and whether costs are covered.",
+      "Confirm the organisation is genuine before sharing personal documents.",
+      "Apply through the official page only."
+    ],
+    links: [
+      ["CV builder", "/career-workspace?tool=cv"],
+      ["Verify before you apply", "/guide-verify-before-you-apply"]
+    ],
+    warn: ""
+  }
+};
+
+const GENERIC_TYPE = {
+  plural: "Opportunities",
+  deadline: "Deadline",
+  location: "Location",
+  prepTitle: "Before you apply",
+  prep: [
+    "Read the eligibility requirements carefully.",
+    "Confirm the details on the official website.",
+    "Apply only through the official link."
+  ],
+  links: [["Verify before you apply", "/guide-verify-before-you-apply"]],
+  warn: ""
+};
+
+const typeOf = category => TYPES[category] || GENERIC_TYPE;
+
 const BOOKMARKS_KEY = "noh_bookmarks_v1";
 
 const $ = id => document.getElementById(id);
@@ -1143,7 +1465,7 @@ async function loadMoreLike(data) {
 
     $("moreAll").textContent =
       "View all " +
-      (category ? category.toLowerCase() : "opportunities");
+      (category ? typeOf(category).plural.toLowerCase() : "opportunities");
 
     $("moreLike").hidden = false;
 
@@ -1624,6 +1946,12 @@ function displayOpportunity(data) {
   );
 
   buildDescription(data);
+  structureDescription();
+  applyTypeLabels(data);
+  renderPrep(data);
+  setupShare(data);
+  addStructuredData(data, isClosed);
+  showJobFacts(data);
 
   /* Facts */
 
@@ -1777,12 +2105,392 @@ function displayOpportunity(data) {
 
   updateBookmarkButton();
   loadMoreLike(data);
+  loadPrevNext(data);
+  loadCategories();
+  setupFollow();
+  renderAds();
 
   window.NOH_PAGE_READY = true;
 
   if (window.NOH_PAGEVIEW) window.NOH_PAGEVIEW();
   if (window.NOH_ADS_REFRESH) window.NOH_ADS_REFRESH();
 }
+
+
+/* ------------------------------------------------------------------
+   Structure the description by section and add the page features
+   ------------------------------------------------------------------ */
+
+const SECTION_ORDER = [
+  /about|overview|description|background|programme|program\b|role|summary/i,
+  /benefit|funding|coverage|covers|stipend|salary|compensation|award|value/i,
+  /responsibilit|dut(y|ies)/i,
+  /eligib|who can|qualif|requirement|criteria|target/i,
+  /document/i,
+  /select|process|stages/i,
+  /date|timeline|duration|deadline/i,
+  /apply|application|how to/i
+];
+
+function sectionRank(text) {
+  for (let i = 0; i < SECTION_ORDER.length; i++) {
+    if (SECTION_ORDER[i].test(text)) return i;
+  }
+  return 3.5;
+}
+
+function slugify(text, used) {
+  const base = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+  let slug = base;
+  let n = 2;
+  while (used.has(slug)) slug = base + "-" + n++;
+  used.add(slug);
+  return slug;
+}
+
+function structureDescription() {
+  const box = $("opportunityDescription");
+  const nodes = Array.from(box.childNodes);
+
+  const intro = [];
+  const groups = [];
+  let current = null;
+
+  nodes.forEach(node => {
+    if (node.nodeName === "H3") {
+      current = { heading: node, nodes: [node] };
+      groups.push(current);
+    } else if (current) {
+      current.nodes.push(node);
+    } else {
+      intro.push(node);
+    }
+  });
+
+  if (groups.length > 1) {
+    groups.forEach((group, index) => {
+      group.index = index;
+      group.rank = sectionRank(group.heading.textContent);
+    });
+
+    groups.sort((a, b) => a.rank - b.rank || a.index - b.index);
+  }
+
+  box.replaceChildren(...intro, ...groups.flatMap(group => group.nodes));
+
+  const used = new Set();
+  const tocList = $("tocList");
+  tocList.replaceChildren();
+
+  const headings = Array.from(box.querySelectorAll("h3"));
+
+  headings.forEach(heading => {
+    heading.id = slugify(heading.textContent, used);
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + heading.id;
+    a.textContent = heading.textContent;
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+
+  $("toc").hidden = headings.length < 3;
+
+  /* Place the middle ad after the second section when the page is long enough */
+
+  const mid = $("adMid");
+
+  if (mid && groups.length >= 4 && ADS.slots.mid) {
+    const second = groups.sort((a, b) => a.rank - b.rank || a.index - b.index)[1];
+    const last = second.nodes[second.nodes.length - 1];
+    if (last && last.parentNode === box) last.after(mid);
+  }
+}
+
+function renderPrep(data) {
+  const type = typeOf(data.category);
+
+  $("prepTitle").textContent = type.prepTitle;
+  $("prepList").replaceChildren(...type.prep.map(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    return li;
+  }));
+
+  $("prepLinks").replaceChildren(...type.links.map(([label, href]) => {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    return a;
+  }));
+
+  const warn = $("prepWarn");
+  warn.textContent = type.warn;
+  warn.hidden = !type.warn;
+
+  $("prep").hidden = false;
+}
+
+function applyTypeLabels(data) {
+  const type = typeOf(data.category);
+
+  setText("lblDeadline", type.deadline);
+  setText("lblLocation", type.location);
+  setText("lblCategory", "Type");
+
+  setText("crumbTitle", data.title || "Details");
+
+  const crumb = $("crumbCat");
+
+  if (crumb && data.category) {
+    crumb.textContent = type.plural;
+    crumb.href = "/category?c=" + encodeURIComponent(data.category);
+  }
+
+  document.querySelectorAll("#catBar a").forEach(a => {
+    if (a.dataset.cat === data.category) {
+      a.setAttribute("aria-current", "page");
+      a.scrollIntoView && a.scrollIntoView({ block: "nearest", inline: "center" });
+    } else {
+      a.removeAttribute("aria-current");
+    }
+  });
+}
+
+function showJobFacts(data) {
+  const items = [
+    ["factJobType", "factJobTypeVal", data.job_type],
+    ["factExperience", "factExperienceVal", data.experience_level],
+    ["factSalary", "factSalaryVal", data.salary]
+  ];
+
+  let any = false;
+
+  items.forEach(([box, val, value]) => {
+    const text = String(value || "").trim();
+    $(box).hidden = !text;
+    if (text) {
+      setText(val, text);
+      any = true;
+    }
+  });
+
+  $("factsJob").hidden = !any;
+}
+
+function setupShare(data) {
+  const url = window.location.origin + "/opportunity-details?id=" + encodeURIComponent(data.id);
+  const text = (data.title || "Opportunity") + " | Naija Opportunity Hub";
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(text);
+
+  $("shWhatsapp").href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url);
+  $("shFacebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + u;
+  $("shTelegram").href = "https://t.me/share/url?url=" + u + "&text=" + t;
+  $("shX").href = "https://twitter.com/intent/tweet?url=" + u + "&text=" + t;
+  $("shLinkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + u;
+
+  $("shCopy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      $("shCopy").textContent = "Link copied";
+      setTimeout(() => { $("shCopy").textContent = "Copy link"; }, 2200);
+    } catch {
+      window.prompt("Copy this link:", url);
+    }
+  };
+}
+
+async function loadPrevNext(data) {
+  if (!data.category || !data.created_at) return;
+
+  async function one(op, order) {
+    const query = new URLSearchParams({
+      select: "id,title",
+      status: "eq.published",
+      category: "eq." + data.category,
+      created_at: op + "." + data.created_at,
+      order: "created_at." + order,
+      limit: "1"
+    });
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
+      { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: "application/json" } }
+    );
+
+    const rows = response.ok ? await response.json() : [];
+    return rows[0] || null;
+  }
+
+  try {
+    const [older, newer] = await Promise.all([one("lt", "desc"), one("gt", "asc")]);
+
+    function fill(id, row) {
+      const a = $(id);
+      if (!row) return;
+      a.href = "/opportunity-details?id=" + encodeURIComponent(row.id);
+      a.querySelector("span").textContent = row.title;
+      a.hidden = false;
+    }
+
+    fill("pnPrev", older);
+    fill("pnNext", newer);
+
+    $("pn").hidden = !(older || newer);
+
+  } catch (error) {
+    console.error("Previous/next unavailable:", error);
+  }
+}
+
+async function loadCategories() {
+  try {
+    const query = new URLSearchParams({
+      select: "category",
+      status: "eq.published",
+      limit: "1000"
+    });
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
+      { headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: "application/json" } }
+    );
+
+    if (!response.ok) return;
+
+    const rows = await response.json();
+    const counts = {};
+
+    rows.forEach(row => {
+      counts[row.category] = (counts[row.category] || 0) + 1;
+    });
+
+    const html = Object.keys(TYPES)
+      .filter(key => counts[key])
+      .map(key =>
+        `<a href="/category?c=${encodeURIComponent(key)}"><span>${nrEsc(TYPES[key].plural)}</span><em>${counts[key]}</em></a>`
+      )
+      .join("");
+
+    if (!html) return;
+
+    $("catList").innerHTML = html;
+    $("catBox").hidden = false;
+
+  } catch (error) {
+    console.error("Categories unavailable:", error);
+  }
+}
+
+function setupFollow() {
+  const labels = {
+    facebook: "Follow on Facebook",
+    whatsapp: "Join our WhatsApp channel",
+    telegram: "Join our Telegram channel",
+    x: "Follow on X"
+  };
+
+  const links = Object.keys(labels).filter(key => safeURL(SOCIAL[key])).map(key => {
+    const a = document.createElement("a");
+    a.href = safeURL(SOCIAL[key]);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = labels[key];
+    return a;
+  });
+
+  if (!links.length) return;
+
+  $("followList").replaceChildren(...links);
+  $("followBox").hidden = false;
+}
+
+function renderAds() {
+  if (window.NOH_CONSENT && window.NOH_CONSENT.ads === false) return;
+
+  document.querySelectorAll(".ad-unit").forEach(unit => {
+    const slot = String(ADS.slots[unit.dataset.slot] || "").trim();
+
+    if (!/^\d{6,}$/.test(slot) || unit.dataset.ready) return;
+
+    unit.dataset.ready = "1";
+    unit.innerHTML = '<small>Advertisement</small>';
+
+    const ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", ADS.client);
+    ins.setAttribute("data-ad-slot", slot);
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
+
+    unit.appendChild(ins);
+    unit.hidden = false;
+
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (error) {
+      console.error("Ad unavailable:", error);
+    }
+  });
+}
+
+function addStructuredData(data, isClosed) {
+  const type = typeOf(data.category);
+  const url = window.location.origin + "/opportunity-details?id=" + encodeURIComponent(data.id);
+
+  const graph = [{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: window.location.origin + "/" },
+      { "@type": "ListItem", position: 2, name: type.plural, item: window.location.origin + "/category?c=" + encodeURIComponent(data.category || "") },
+      { "@type": "ListItem", position: 3, name: data.title || "Opportunity", item: url }
+    ]
+  }];
+
+  const inNigeria = /nigeria|lagos|abuja|kano|ibadan|port harcourt|kaduna|enugu|remote/i.test(String(data.location || "Nigeria"));
+
+  if (data.category === "Job" && !isClosed && inNigeria && data.organization && data.description) {
+    const job = {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: data.title,
+      description: String(data.description).replace(/\n/g, "<br>"),
+      datePosted: String(data.created_at || "").slice(0, 10),
+      hiringOrganization: { "@type": "Organization", name: data.organization },
+      jobLocation: {
+        "@type": "Place",
+        address: { "@type": "PostalAddress", addressLocality: data.location || "Nigeria", addressCountry: "NG" }
+      },
+      directApply: false,
+      url
+    };
+
+    const employment = {
+      "Full-time": "FULL_TIME", "Part-time": "PART_TIME", "Contract": "CONTRACTOR",
+      "Temporary": "TEMPORARY", "Freelance": "CONTRACTOR", "Internship": "INTERN", "Volunteer": "VOLUNTEER"
+    }[data.job_type];
+
+    if (employment) job.employmentType = employment;
+
+    if (data.deadline) job.validThrough = String(data.deadline).slice(0, 10);
+
+    graph.push(job);
+  }
+
+  const old = document.getElementById("noh-jsonld");
+  if (old) old.remove();
+
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.id = "noh-jsonld";
+  script.textContent = JSON.stringify(graph);
+  document.head.appendChild(script);
+}
+
 
 /* Application analytics */
 
