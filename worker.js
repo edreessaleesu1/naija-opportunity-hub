@@ -41,6 +41,80 @@ function paragraphs(o) {
   return parts.join("\n\n").split(/\n{1,}/).map((t) => t.trim()).filter(Boolean).map((t) => "<p>" + esc(t) + "</p>").join("");
 }
 
+
+// ---------------------------------------------------------------------------
+// Job feed: /feeds/jobs.xml and /feeds/jobs.json
+// Lists open, published Job listings so job aggregators and partners can read
+// them. Each entry links back to its page on this site.
+// ---------------------------------------------------------------------------
+async function jobFeed(url, format) {
+  const today = new Date().toISOString().slice(0, 10);
+  const q = new URLSearchParams({
+    select: "id,title,organization,description,eligibility,location,deadline,created_at,updated_at,salary,job_type,experience_level",
+    status: "eq.published",
+    category: "eq.Job",
+    or: "(deadline.is.null,deadline.gte." + today + ")",
+    order: "created_at.desc",
+    limit: "200",
+  });
+  const r = await fetch(SUPABASE_URL + "/rest/v1/opportunities?" + q, {
+    headers: { apikey: SUPABASE_KEY, Accept: "application/json" },
+    cf: { cacheTtl: 600, cacheEverything: true },
+  });
+  if (!r.ok) return new Response("Feed temporarily unavailable", { status: 502 });
+  const rows = await r.json();
+  const link = (o) => SITE + "/opportunity-details?id=" + o.id;
+  const headers = {
+    "Cache-Control": "public, max-age=300, s-maxage=900",
+    "X-Robots-Tag": "noindex",
+  };
+
+  if (format === "json") {
+    const body = JSON.stringify({
+      source: "Naija Opportunity Hub",
+      site: SITE,
+      generated: new Date().toISOString(),
+      count: rows.length,
+      jobs: rows.map((o) => ({
+        id: o.id,
+        title: o.title,
+        company: o.organization,
+        location: o.location || "Nigeria",
+        country: "NG",
+        job_type: o.job_type || null,
+        experience: o.experience_level || null,
+        salary: o.salary || null,
+        description: [o.description, o.eligibility ? "Eligibility: " + o.eligibility : ""].filter(Boolean).join("\n\n"),
+        posted: o.created_at,
+        updated: o.updated_at,
+        deadline: o.deadline || null,
+        url: link(o),
+      })),
+    });
+    return new Response(body, { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
+  }
+
+  const cdata = (s) => "<![CDATA[" + String(s == null ? "" : s).replace(/]]>/g, "]]]]><![CDATA[>") + "]]>";
+  const items = rows.map((o) =>
+    "<job>" +
+    "<title>" + cdata(o.title) + "</title>" +
+    "<date>" + cdata(new Date(o.created_at).toUTCString()) + "</date>" +
+    "<referencenumber>" + cdata(o.id) + "</referencenumber>" +
+    "<url>" + cdata(link(o)) + "</url>" +
+    "<company>" + cdata(o.organization) + "</company>" +
+    "<city>" + cdata(o.location || "Nigeria") + "</city>" +
+    "<country>" + cdata("NG") + "</country>" +
+    "<description>" + cdata([o.description, o.eligibility ? "Eligibility: " + o.eligibility : ""].filter(Boolean).join("\n\n")) + "</description>" +
+    (o.salary ? "<salary>" + cdata(o.salary) + "</salary>" : "") +
+    (o.job_type ? "<jobtype>" + cdata(o.job_type) + "</jobtype>" : "") +
+    (o.experience_level ? "<experience>" + cdata(o.experience_level) + "</experience>" : "") +
+    (o.deadline ? "<expirationdate>" + cdata(o.deadline) + "</expirationdate>" : "") +
+    "</job>"
+  ).join("");
+  const xml = '<?xml version="1.0" encoding="UTF-8"?><source><publisher>Naija Opportunity Hub</publisher><publisherurl>' + SITE + "</publisherurl><lastBuildDate>" + new Date().toUTCString() + "</lastBuildDate>" + items + "</source>";
+  return new Response(xml, { headers: { ...headers, "Content-Type": "application/xml; charset=utf-8" } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -56,6 +130,9 @@ export default {
       const clean = url.pathname === "/index.html" ? "/" : url.pathname.slice(0, -5);
       return Response.redirect(SITE + clean + url.search, 301);
     }
+
+    if (url.pathname === "/feeds/jobs.xml") return jobFeed(url, "xml");
+    if (url.pathname === "/feeds/jobs.json") return jobFeed(url, "json");
 
     const page = await getPage(env, url);
     const id = (url.searchParams.get("id") || "").toLowerCase();
