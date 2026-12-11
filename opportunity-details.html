@@ -87,6 +87,7 @@
     .site-nav { display: flex; align-items: center; gap: 23px; }
 
     .site-nav a {
+      white-space: nowrap;
       font-size: .8rem;
       font-weight: 600;
       color: var(--text);
@@ -145,7 +146,7 @@
       font-size: clamp(1.8rem, 3.5vw, 2.45rem);
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: -.05em;
+      letter-spacing: -.03em;
       overflow-wrap: anywhere;
     }
 
@@ -756,6 +757,11 @@
     .follow-links a:last-child { border-bottom: 0; }
 
     @media (max-width: 600px) {
+      .breadcrumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .share-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .share-bar > span { grid-column: 1 / -1; margin: 0; }
+      .share-bar a, .share-bar button { justify-content: center; min-height: 38px; padding: 6px 4px; }
+      .details-layout { padding-bottom: 90px; }
       .pn { grid-template-columns: 1fr; }
       .pn .next { text-align: left; }
       .cat-bar a { padding: 10px 11px; }
@@ -783,7 +789,7 @@
     </a>
 
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/category" id="backLink">All opportunities</a>
+      <a href="/category" id="backLink" class="nav-extra">All opportunities</a>
       <a href="/career-kit">Career Kit</a>
       <a href="/guides" class="nav-extra">Guides</a>
       <a href="/how-we-verify" class="nav-extra">Verification</a>
@@ -838,14 +844,9 @@
         <p id="opportunityOrganisation" class="organisation"></p>
 
         <div class="chip-row">
-          <span id="verifiedLabel" class="verified">
-            Verified on <span id="verifiedDateText"></span>
-          </span>
+          <span id="verifiedLabel" class="verified"><span>Verified on <span id="verifiedDateText"></span></span></span>
 
-          <span id="unverifiedNote" class="unverified" hidden>
-            Not yet independently checked.
-            <a href="/how-we-verify">Our verification process</a>
-          </span>
+          <span id="unverifiedNote" class="unverified" hidden><span>Not yet independently checked. <a href="/how-we-verify">Our verification process</a></span></span>
         </div>
 
         <p id="closedNotice" class="closed-notice" role="status" hidden>
@@ -2251,7 +2252,8 @@ function applyTypeLabels(data) {
   document.querySelectorAll("#catBar a").forEach(a => {
     if (a.dataset.cat === data.category) {
       a.setAttribute("aria-current", "page");
-      a.scrollIntoView && a.scrollIntoView({ block: "nearest", inline: "center" });
+      const bar = a.parentElement;
+      bar.scrollLeft = Math.max(0, a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2);
     } else {
       a.removeAttribute("aria-current");
     }
