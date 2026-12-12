@@ -162,6 +162,8 @@ export default {
     const canonical = SITE + "/opportunity-details?id=" + id;
     const img = o.image_url && /^https:\/\//i.test(o.image_url) ? o.image_url : SITE + "/naija-opportunity-hub-logo.png";
     const deadline = o.deadline ? String(o.deadline).slice(0, 10) : "";
+    // Closed or past-deadline listings stay reachable for people who have the link, but are kept out of Google.
+    const stale = o.status === "closed" || (deadline && deadline < new Date().toISOString().slice(0, 10));
 
     const rewriter = new HTMLRewriter()
       .on("title", { element(el) { el.setInnerContent(fullTitle); } })
@@ -169,7 +171,8 @@ export default {
       .on("head", {
         element(el) {
           el.append(
-            '<link rel="canonical" href="' + esc(canonical) + '">' +
+            (stale ? '<meta name="robots" content="noindex, follow">' : "") +
+              '<link rel="canonical" href="' + esc(canonical) + '">' +
               '<meta property="og:type" content="article">' +
               '<meta property="og:title" content="' + esc(fullTitle) + '">' +
               '<meta property="og:description" content="' + esc(desc) + '">' +
