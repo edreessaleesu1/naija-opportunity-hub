@@ -1085,7 +1085,8 @@
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/how-we-verify">How we verify</a></li>
+          <li><a href="/about">About us</a></li>
+            <li><a href="/how-we-verify">How we verify</a></li>
           <li><a href="/application-assistance">Application help</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
@@ -2109,7 +2110,7 @@ function displayOpportunity(data) {
   loadPrevNext(data);
   loadCategories();
   setupFollow();
-  renderAds();
+  renderAds(data);
 
   window.NOH_PAGE_READY = true;
 
@@ -2409,8 +2410,20 @@ function setupFollow() {
   $("followBox").hidden = false;
 }
 
-function renderAds() {
+/*
+  Ads are shown only on listings with enough original content and never on
+  closed listings, so advertising does not appear on thin pages.
+*/
+function pageHasEnoughContent(data) {
+  const length = String(data.description || "").trim().length +
+    String(data.eligibility || "").trim().length;
+
+  return length >= 800 && data.status !== "closed";
+}
+
+function renderAds(data) {
   if (window.NOH_CONSENT && window.NOH_CONSENT.ads === false) return;
+  if (!pageHasEnoughContent(data)) return;
 
   document.querySelectorAll(".ad-unit").forEach(unit => {
     const slot = String(ADS.slots[unit.dataset.slot] || "").trim();
