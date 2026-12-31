@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="/career-kit-page.css?v=3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="/career-kit-page.js?v=2" defer></script>
+  <script src="/career-kit-page.js" defer></script>
   <script src="/career-ai-integration.js?v=1" defer></script>
   <script src="/cv-match.js?v=1" defer></script>
   <style>
@@ -40,6 +40,19 @@
     .sop-guide-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0 12px}
     .sop-guide-actions button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #075b3b;background:#fff;color:#075b3b;font:inherit;font-weight:700;cursor:pointer}
     .sop-guide-actions small{font-size:.85rem;line-height:1.4;color:#5b5b50;flex:1 1 220px}
+    .sop-ai{margin:0 0 20px;padding:16px;border:1px solid #075b3b;border-radius:14px;background:#f3faf6}
+    .sop-ai[hidden]{display:none}
+    .sop-ai h4{margin:0 0 6px;font-size:1.05rem}
+    .sop-ai p{margin:0 0 10px;font-size:.92rem;line-height:1.5}
+    .sop-ai-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .sop-ai-actions button{min-height:44px}
+    .sop-ai-result{margin-top:14px;padding:14px;border:1px solid #cfe3d8;border-radius:12px;background:#fff;font-size:.95rem;line-height:1.6}
+    .sop-ai-result[hidden]{display:none}
+    .sop-ai-result h5{margin:12px 0 4px;font-size:.95rem}
+    .sop-ai-result .sop-ai-text{white-space:pre-wrap;overflow-wrap:anywhere}
+    .sop-ai-result .sop-ai-note{font-size:.88rem;color:#5b5b50}
+    .sop-ai-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .sop-ai-buttons button,.sop-ai-buttons a{min-height:44px}
     .sop-count{position:sticky;bottom:8px;z-index:2;margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#075b3b;color:#fff;font-weight:600;font-size:.92rem}
     .sop-count[hidden]{display:none}
     .sop-count.is-over{background:#9a1c1c}
@@ -414,6 +427,16 @@
               <div class="field" id="sop-support-field" hidden>
                 <label for="sop-support">How the scholarship will help (optional)</label>
                 <textarea id="sop-support" name="sop-support" rows="4" placeholder="Explain honestly why you need funding to study and what the award would make possible. Only include this if the scholarship asks for it."></textarea>
+              </div>
+
+              <div class="sop-ai" id="sop-ai" hidden>
+                <h4>AI writing help</h4>
+                <p>Type your notes in the boxes above in plain words, including real facts and numbers. The AI will polish them into a clear statement using only what you wrote. You decide what to keep, and you should check every line.</p>
+                <div class="sop-ai-actions">
+                  <button class="button button-primary" type="button" id="sop-ai-write">Polish my statement with AI</button>
+                  <button class="button button-secondary" type="button" id="sop-ai-review">Get panel-style feedback</button>
+                </div>
+                <div class="sop-ai-result" id="sop-ai-result" role="status" aria-live="polite" hidden></div>
               </div>
 
               <div class="sop-count" id="sop-count" role="status" aria-live="polite" hidden>0 words</div>
