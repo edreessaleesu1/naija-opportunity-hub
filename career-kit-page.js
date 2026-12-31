@@ -100,6 +100,7 @@
     "sop-limit-field",
     "sop-leadership-field",
     "sop-support-field",
+    "sop-ai",
     "sop-count",
     "applicant-address-field",
     "application-date-field",
@@ -3319,7 +3320,7 @@
     const candidates = [];
 
     doc.querySelectorAll(
-      ".cv-section, .cv-entry, .letter-content > p"
+      ".cv-section, .cv-entry, .letter-content > p, .sop-section, .sop-section p"
     ).forEach((element) => {
       if (element.closest(".executive-side, .sidebar-col")) return;
 
@@ -3327,7 +3328,12 @@
         element.classList.contains("cv-entry") &&
         element === element.parentElement.firstElementChild;
 
-      if (isFirstEntry) return;
+      // Keep a statement heading together with its first paragraph.
+      const isSopFirstPara =
+        element.matches(".sop-section p") &&
+        !element.previousElementSibling.matches("p");
+
+      if (isFirstEntry || isSopFirstPara) return;
 
       candidates.push(topOf(element));
     });
@@ -3335,6 +3341,34 @@
     const forced = Array.from(
       doc.querySelectorAll(".page-break")
     ).map(topOf);
+
+    // Top of every line of text, so a page can end between two lines
+    // instead of slicing through one.
+    const lineTops = [];
+
+    doc.querySelectorAll("p, li").forEach((element) => {
+      const walker = doc.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const range = doc.createRange();
+
+      while (walker.nextNode()) {
+        if (!walker.currentNode.nodeValue.trim()) continue;
+
+        range.selectNodeContents(walker.currentNode);
+
+        // Never end a page right after a heading.
+        const afterHeading =
+          element.previousElementSibling &&
+          /^H[1-4]$/.test(element.previousElementSibling.tagName);
+
+        Array.from(range.getClientRects()).forEach((rect, i) => {
+          if (afterHeading && i === 0 && walker.currentNode === element.firstChild) return;
+
+          if (rect.height > 2) {
+            lineTops.push(Math.round(rect.top - rootTop));
+          }
+        });
+      }
+    });
 
     const pages = [];
     let start = 0;
@@ -3356,7 +3390,25 @@
               position <= end
           );
 
-          if (usable.length) end = Math.max(...usable);
+          const bestBlock = usable.length ? Math.max(...usable) : 0;
+
+          // Break at a block boundary when it leaves little white space;
+          // otherwise end the page between two lines of text.
+          if (bestBlock && end - bestBlock <= PAGE_CONTENT_PX * 0.2) {
+            end = bestBlock;
+          } else {
+            const lines = lineTops.filter(
+              (position) =>
+                position > start + PAGE_CONTENT_PX * 0.35 &&
+                position <= end
+            );
+
+            if (lines.length) {
+              end = Math.max(...lines) - 2;
+            } else if (bestBlock) {
+              end = bestBlock;
+            }
+          }
         }
       }
 
@@ -4290,6 +4342,327 @@
   if (sopSampleButton) sopSampleButton.addEventListener("click", loadSopSample);
 
   updateSopCount();
+
+  // --------------------------------------------------
+  // STATEMENT OF PURPOSE: AI HELP
+  // --------------------------------------------------
+
+  const SOP_AI_SECTIONS = [
+    ["background", "sop-background", "Academic background"],
+    ["experience", "sop-experience", "Experience and achievements"],
+    ["leadership", "sop-leadership", "Leadership and community impact"],
+    ["strengths", "sop-strengths", "Strengths and skills"],
+    ["why", "sop-why", "Why this programme and institution"],
+    ["goals", "sop-goals", "Future goals"],
+    ["support", "sop-support", "How the scholarship will help"]
+  ];
+
+  let sopAIBusy = false;
+  let sopOriginal = null;
+
+  function sopAIPayload(action) {
+    return {
+      action,
+      fullName: value("full-name"),
+      sopProgramme: value("sop-programme"),
+      sopInstitution: value("sop-institution"),
+      sopIntake: value("sop-intake"),
+      sopLimit: value("sop-limit"),
+      sopBackground: value("sop-background"),
+      sopExperience: value("sop-experience"),
+      sopLeadership: value("sop-leadership"),
+      sopStrengths: value("sop-strengths"),
+      sopWhy: value("sop-why"),
+      sopGoals: value("sop-goals"),
+      sopSupport: value("sop-support")
+    };
+  }
+
+  function parseAIJson(text) {
+    const cleaned = String(text || "")
+      .replace(/^\s*```(?:json)?/i, "")
+      .replace(/```\s*$/, "")
+      .trim();
+
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+
+    if (start === -1 || end === -1) throw new Error("bad json");
+
+    return JSON.parse(cleaned.slice(start, end + 1));
+  }
+
+  function sopResultHeading(box, text) {
+    const heading = document.createElement("h4");
+    heading.textContent = text;
+    box.append(heading);
+  }
+
+  function sopRestoreOriginal() {
+    if (!sopOriginal) return;
+
+    Object.keys(sopOriginal).forEach((id) => {
+      const el = $(id);
+      if (el) el.value = sopOriginal[id];
+    });
+
+    sopOriginal = null;
+    form.dispatchEvent(new Event("input", { bubbles: true }));
+    updateSopCount();
+
+    const box = $("sop-ai-result");
+    if (box) box.hidden = true;
+  }
+
+  function showSopDraft(box, draft) {
+    box.replaceChildren();
+    sopResultHeading(box, "Polished version");
+
+    const intro = document.createElement("p");
+    intro.className = "sop-ai-note";
+    intro.textContent =
+      "Check every fact before you use this. Add your own voice and details, because panels and universities can tell when a statement is generic.";
+    box.append(intro);
+
+    const filled = {};
+
+    SOP_AI_SECTIONS.forEach(([key, id, label]) => {
+      const text = typeof draft[key] === "string" ? draft[key].replace(/\\n/g, "\n").trim() : "";
+      if (!text) return;
+
+      filled[id] = text;
+
+      const h = document.createElement("h5");
+      h.textContent = label;
+
+      const p = document.createElement("div");
+      p.className = "sop-ai-text";
+      p.textContent = text;
+
+      box.append(h, p);
+    });
+
+    if (!Object.keys(filled).length) {
+      throw new Error("The AI returned no usable text. Please try again.");
+    }
+
+    if (typeof draft.missing === "string" && draft.missing.trim()) {
+      const h = document.createElement("h5");
+      h.textContent = "Details to add";
+
+      const p = document.createElement("div");
+      p.className = "sop-ai-text";
+      p.textContent = draft.missing.trim();
+
+      box.append(h, p);
+    }
+
+    const buttons = document.createElement("div");
+    buttons.className = "sop-ai-buttons";
+
+    const apply = document.createElement("button");
+    apply.type = "button";
+    apply.className = "button button-primary";
+    apply.textContent = "Use this version";
+
+    apply.addEventListener("click", () => {
+      sopOriginal = {};
+
+      SOP_AI_SECTIONS.forEach(([, id]) => {
+        sopOriginal[id] = value(id);
+      });
+
+      Object.keys(filled).forEach((id) => {
+        const el = $(id);
+        if (el) el.value = filled[id];
+      });
+
+      form.dispatchEvent(new Event("input", { bubbles: true }));
+      updateSopCount();
+
+      box.replaceChildren();
+      sopResultHeading(box, "Applied to your statement");
+
+      const note = document.createElement("p");
+      note.className = "sop-ai-note";
+      note.textContent =
+        "Your boxes now hold the polished text. Edit anything you like. Preview your statement or download it when you are happy.";
+
+      const undo = document.createElement("button");
+      undo.type = "button";
+      undo.className = "button button-secondary";
+      undo.textContent = "Restore my original text";
+      undo.addEventListener("click", sopRestoreOriginal);
+
+      box.append(note, undo);
+    });
+
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "button button-secondary";
+    dismiss.textContent = "Keep mine";
+    dismiss.addEventListener("click", () => { box.hidden = true; });
+
+    buttons.append(apply, dismiss);
+    box.append(buttons);
+  }
+
+  function showSopReview(box, text) {
+    box.replaceChildren();
+    sopResultHeading(box, "Panel-style feedback");
+
+    const body = document.createElement("div");
+    body.className = "sop-ai-text";
+    body.textContent = text;
+
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "button button-secondary";
+    copy.textContent = "Copy feedback";
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = "Copied";
+      } catch {
+        window.alert("Copy failed. Please select and copy the text manually.");
+      }
+    });
+
+    const buttons = document.createElement("div");
+    buttons.className = "sop-ai-buttons";
+    buttons.append(copy);
+
+    box.append(body, buttons);
+  }
+
+  async function handleSopAI(kind) {
+    const box = $("sop-ai-result");
+    const writeButton = $("sop-ai-write");
+    const reviewButton = $("sop-ai-review");
+
+    if (!box || sopAIBusy) return;
+
+    box.hidden = false;
+
+    if (!aiSignedIn) {
+      showSignInMessage(box);
+      return;
+    }
+
+    const notes = SOP_AI_SECTIONS.reduce((n, [, id]) => n + value(id).length, 0);
+
+    if (notes < 120) {
+      box.replaceChildren();
+      sopResultHeading(box, "Add a few facts first");
+
+      const p = document.createElement("p");
+      p.textContent =
+        "Write a few lines in the statement boxes above, such as your degree, what you have done and what you want to study. The AI works only from what you write.";
+      box.append(p);
+      return;
+    }
+
+    const button = kind === "write" ? writeButton : reviewButton;
+    const originalLabel = button ? button.textContent : "";
+
+    sopAIBusy = true;
+    [writeButton, reviewButton].forEach((b) => { if (b) b.disabled = true; });
+    if (button) button.textContent = "Working...";
+
+    box.replaceChildren();
+    const wait = document.createElement("p");
+    wait.textContent = "Preparing your result. This can take up to a minute.";
+    box.append(wait);
+
+    let timeoutId = null;
+
+    try {
+      const token = await getAccessToken();
+
+      if (!token) {
+        setAIAccess(false);
+        showSignInMessage(box);
+        return;
+      }
+
+      const controller = new AbortController();
+      timeoutId = window.setTimeout(() => controller.abort(), AI_REQUEST_TIMEOUT_MS);
+
+      const response = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(sopAIPayload(kind === "write" ? "write-sop" : "review-sop")),
+        signal: controller.signal
+      });
+
+      let data;
+
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("The server returned an unexpected response. Please try again.");
+      }
+
+      if (response.status === 401 || response.status === 403) {
+        setAIAccess(false);
+        showSignInMessage(box);
+        return;
+      }
+
+      if (!response.ok) throw new Error(getAIErrorMessage(data, response.status));
+
+      if (!data.result || typeof data.result !== "string") {
+        throw new Error("The AI returned no usable text. Please try again.");
+      }
+
+      if (kind === "write") {
+        let draft;
+
+        try {
+          draft = parseAIJson(data.result);
+        } catch {
+          throw new Error("The AI answer could not be read. Please try again.");
+        }
+
+        showSopDraft(box, draft);
+      } else {
+        showSopReview(box, data.result.replace(/\*\*/g, "").trim());
+      }
+
+    } catch (error) {
+      box.replaceChildren();
+      sopResultHeading(box, "AI assistant");
+
+      const p = document.createElement("p");
+
+      if (error && error.name === "AbortError") {
+        p.textContent = "The AI request took too long. Please try again.";
+      } else if (error instanceof TypeError) {
+        p.textContent = "We couldn't connect to the AI service. Check your internet connection and try again.";
+      } else {
+        p.textContent = (error && error.message) || "Something went wrong. Please try again.";
+      }
+
+      box.append(p);
+
+    } finally {
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+      sopAIBusy = false;
+      [writeButton, reviewButton].forEach((b) => { if (b) b.disabled = false; });
+      if (button) button.textContent = originalLabel;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  const sopWriteButton = $("sop-ai-write");
+  const sopReviewButton = $("sop-ai-review");
+  if (sopWriteButton) sopWriteButton.addEventListener("click", () => handleSopAI("write"));
+  if (sopReviewButton) sopReviewButton.addEventListener("click", () => handleSopAI("review"));
 
   form.addEventListener("input", updatePreview);
   form.addEventListener("change", updatePreview);
